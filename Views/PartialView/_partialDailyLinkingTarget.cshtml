@@ -1,0 +1,85 @@
+﻿
+@model System.Data.DataTable;
+@using System.Data;
+<div class="card card-primary">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="card-title"><span class="fa fa-list">Daily Linking Target</span></h3>
+            </div>
+            <div class="col-md-4">
+                <button type="button" class="btn btn-info btn-xs float-right" onclick="PrintPDF()" style="border-radius: 50%; background-color: forestgreen;"><span class="fa fa-file-pdf"></span></button>
+            </div>
+        </div>
+
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form>
+        <div class="card-body  table-responsive">
+            <table class="table table-bordered" id="exportStylelList">
+                <thead>
+                    <tr style="background-color:sandybrown">
+                        <th colspan="3" style="text-align:center" > StyleInfo</th>
+                        <th colspan="6" style="text-align:center" >SMV</th>
+                        <th colspan="3" style="text-align:center" >Efficiency</th>
+                    </tr>
+                    <tr style="background-color:aliceblue">
+
+                        <th>Factory</th>
+                        <th>Line</th>
+                        <th>Style</th>
+                        <th>Total SMV</th>
+                        <th>Total Manpower</th>
+                        <th>Total Working Hour</th>
+                        <th>Total Working Munites</th>
+                        <th>Avl./Min. Present ManPower</th>
+                        <th>Avl./Min On Roll ManPower</th>
+                        <th>Plan Eff.</th>
+                        <th>100% Target</th>
+                        <th>Target 90%</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (DataRow item in Model.Rows)
+                    {
+
+                        <tr>
+
+                            <td>@item.ItemArray[0]</td>
+                            <td>@item.ItemArray[1]</td>
+                            <td>@item.ItemArray[2]</td>
+                            <td>@item.ItemArray[3]</td>
+                            <td>@item.ItemArray[4]</td>
+                            <td>@item.ItemArray[5]</td>
+                            <td>@item.ItemArray[6]</td>
+                            <td>@item.ItemArray[7]</td>
+                            <td>@item.ItemArray[8]</td>
+                            <td>@item.ItemArray[9]</td>
+                            <td>@item.ItemArray[10]</td>
+                            <td>@item.ItemArray[11]</td>
+                        </tr>
+
+                    }
+
+
+
+
+                </tbody>
+                <tfoot>
+                    <tr style="background-color:antiquewhite">
+                        <th colspan="9">Total:</th>
+                        <th></th>
+                        <th>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[10]))</th>
+                        <th>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[11]))</th>
+                    </tr>
+
+                </tfoot>
+            </table>
+
+        </div>
+    </form>
+
+</div>
+

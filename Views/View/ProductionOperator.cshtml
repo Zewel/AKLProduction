@@ -1,0 +1,246 @@
+﻿
+
+
+<style>
+    body {
+        padding: 2rem 0rem;
+    }
+
+    .table-row-selected {
+        background-color: yellowgreen !important;
+    }
+</style>
+<div class="container-fluid">
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="card-title"><span class="fa fa-info "></span> Knitt Operator</h3>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label float-right">Production Unit:</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control select2" style="width: 100%;" id="FactoryId" onchange="" >
+                        <option value="">--Select Store--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+
+
+                    <div class="col-md-12">
+                        <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+                            <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Knitt Production Operator:</legend>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Operator Id:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="text" class="form-control" id="OpId" value="" />
+
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Operator Name:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="text" class="form-control" id="OpName" value="" />
+
+                                    </div>
+
+                                </div>
+                              
+
+                            </div>
+                            
+                               
+
+                        </fieldset>
+
+
+                    </div>
+
+                </div>
+                <div id="demo"></div>
+
+            </form>
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-8">
+                    <label class="control-label" style="color:red" id="totalLabel"></label>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" onclick="Save()" id="processButton" class="float-right btn btn-primary">Submit</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="" id="productionListDiv">
+        <div class="card card-primary">
+            <div class="card-header">
+                <div class="col-md-4">
+                    <h5><span class="fa fa-list"></span> Knitting's Operator List</h5>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form>
+                <div class="card-body table-responsive " style="height:300px">
+                    <div class="col-md-12 table " id="KntOpList" >
+                       
+                    </div>
+                </div>
+
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(function () {
+
+
+            $('#IssueDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            $('#ReceiptDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            LoadFactory("FactoryId");
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+            GetAllProductionList();
+        });
+
+        function Validation() {
+            if ($('#OpId').val() == 0 || $('#OpId').val() == "") {
+                toastr.warning('Please give Operator Id.');
+                return false;
+            }
+            if ($('#OpName').val() == 0 || $('#OpName').val() == "") {
+                toastr.warning('Please give the Operator Name.');
+                return false;
+            }
+            return true;
+        }
+
+        function Save() {
+            if (Validation() == true) {
+
+                $('#processButton').prop("disabled", true);
+                debugger;
+
+                var Factory = $('#FactoryId').val();
+                var OpId = $('#OpId').val();
+                var OpName = $('#OpName').val();
+                $.ajax({
+                    url: apiHeader + 'api/KnnitProduction/AddOperator/' + Factory + '/' + OpId + '/' + OpName,
+                    type: "GET",
+                    dataType: "json",
+                    //data: { factoryId: Factory, OpId: OpId, OpName: OpName },
+                    async: false,
+                    success: function (result) {
+
+                        if (result != 0) {
+                            toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                        // window.location.reload();
+                                        //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+
+                            $('#processButton').prop("disabled", false);
+                            $("#totalLabel").text("");
+                            GetAllProductionList();
+                        } else {
+                            toastr.warning('problems finding.');
+                        }
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+               
+            }
+        }
+
+        function GetAllProductionList() {
+            debugger;
+           
+             var urlpath = '@Url.Action("GetOperatorList", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 dataType: "html",
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#KntOpList").empty();
+                 },
+                success: function (result) {
+
+                    $("#KntOpList").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+
+
+        function EditRow(element) {
+            var sizeSetId = parseInt($(element).closest("tr").find('.sizsetId').text());
+            var stlId = parseInt($(element).closest("tr").find('.stId').text());
+            var poId = parseInt($(element).closest("tr").find('.poId').text());
+            var sizeId = parseInt($(element).closest("tr").find('.sizId').text());
+            var isActive = $(element).closest("tr").find('.isactive').text();
+            var knQty = parseInt($(element).closest("tr").find('.knqty').text());
+            var dznLbs = parseInt($(element).closest("tr").find('.dznLbs').text());
+            $('#styleId').val(stlId).trigger('change');
+            $('#poId').val(poId).trigger('change');
+            $('#Size').val(sizeId).trigger('change');
+            $('#knQty').val(knQty);
+            $('#RecLbs').val(dznLbs);
+            $('#sizeSetId').val(sizeSetId);
+            debugger;
+            if (isActive == "True") {
+                $("#isActiveCk").prop('checked', true);
+            }
+        }
+
+    </script>
+}

@@ -1,0 +1,67 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+
+
+<div class="card-body table-responsive"style="max-height: 70vh; overflow-y: auto;">
+    <div class="col-md-12 table ">
+        <table class="table table-bordered table-head-fixed text-nowrap table-hover" id="styleListForReq">
+            <thead class="fixedHeader-floating">
+                <tr>
+
+                    <th>Style No.</th>
+                    <th>Gauge</th>
+                    <th>Production<br />Date</th>
+                    <th>Running<br /> SMV</th>
+                    <th>Actual<br /> SMV</th>
+                    <th>Remarks</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow item in Model.Rows)
+                {
+                <tr>
+
+                    <td>@item.ItemArray[1]</td>
+                    <td>@item.ItemArray[2]</td>
+                    <td>@item.ItemArray[4]</td>
+                    <td>
+                        <input type="number"
+                               min="0"
+                               class="form-control runnSMV"
+                               oninput="ValidationQty(this)"
+                               id="sendWashQty_@item.ItemArray[1]" />
+                       
+                    </td>
+                    <td>
+                        <input type="number"
+                               min="0"
+                               class="form-control ActSMV"
+                               oninput="ValidationQty(this)"
+                               id="sendWashQty_@item.ItemArray[1]" />
+                    </td>
+                    <td>
+                        <div class="input-group input-group-sm">
+                            <textarea type="text"
+                                   class="form-control Reason"
+                                   oninput="ValidationQty(this)"
+                                   id="sendWashQty_@item.ItemArray[1]" />
+
+                            <button type="button"
+                                    class="btn btn-info"
+                                    onclick="SaveSMV(this, @item.ItemArray[0],@item.ItemArray[3])">
+                                <span class="fa fa-save"></span>
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+    </div>
+</div>
+

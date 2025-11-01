@@ -1,0 +1,39 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+
+            <table class="table table-bordered" id="exportStylelList">
+                <thead style="background-color:aliceblue">
+                    <tr>
+                        <th>Buyer</th>
+                        <th>Style</th>
+                        <th>Po</th>
+                        <th>Gauge</th>
+                        <th>Total Running Machine</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (DataRow item in Model.Rows)
+                    {
+
+                    <tr>
+
+                        <td>@item.ItemArray[0]</td>
+                        <td>@item.ItemArray[1]</td>
+                        <td>@item.ItemArray[2]</td>
+                        <td>@item.ItemArray[3]</td>
+                        <td>@item.ItemArray[4]</td>
+                    </tr>
+
+                    }
+
+
+                </tbody>
+                <tfoot>
+                    <tr style="background-color:mediumaquamarine">
+                        <td colspan="5"> </td>
+                        
+                    </tr>
+
+                </tfoot>
+            </table>

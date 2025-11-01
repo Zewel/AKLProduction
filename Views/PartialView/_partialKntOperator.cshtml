@@ -1,0 +1,30 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+
+                <table class="table  table-bordered table-head-fixed text-nowrap table-hover" id="styleListForReq">
+                    <thead class="fixedHeader-floating">
+
+                        <tr style="background-color: chocolate">
+                            <th style="background-color: chocolate">Employe Id</th>
+                            <th style="background-color: chocolate">Operator Name</th>
+                            <th style="background-color: chocolate">Factory</th>
+                            <th style="background-color: chocolate">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (DataRow item in Model.Rows)
+                        {
+
+                            <tr>
+                              
+                                <td>@item.ItemArray[0]</td>
+                                <td>@item.ItemArray[1]</td>
+                                <td>@item.ItemArray[2]</td>
+                                <td>@item.ItemArray[3]</td>
+
+                            </tr>
+
+                        }
+
+                    </tbody>
+                </table>

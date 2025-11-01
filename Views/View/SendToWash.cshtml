@@ -1,0 +1,706 @@
+﻿
+<style>
+    .arrow {
+        font-size: 40px; /* Increase font size */
+        display: inline-block;
+        transform: scale(2); /* Scale up */
+        margin-left: 25px;
+        margin-top: 100px;
+        color: coral;
+    }
+</style>
+
+<div class="row" id="stockList">
+    <div class="col-md-12">
+        <div class="card card-primary card-tabs">
+            <div class="card-header p-0 pt-1">
+                <ul class="nav nav-tabs" id="custom-tabs-two-tab" role="tablist">
+                    <li class="pt-2 px-3"><h3 class="card-title">Send Style To Wash Plant</h3></li>
+                    <li class="nav-item">
+                        <a class="nav-link active" id="custom-tabs-two-home-tab" data-toggle="pill" href="#custom-tabs-two-home" role="tab" aria-controls="custom-tabs-two-home" aria-selected="true">Send For Wash</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="GetSendToLinkingList()" id="custom-tabs-two-profile-tab" data-toggle="pill" href="#custom-tabs-two-profile" role="tab" aria-controls="custom-tabs-two-profile" aria-selected="false">Sending List</a>
+                    </li>
+                    @*<li class="nav-item">
+                            <a class="nav-link" id="custom-tabs-two-messages-tab" data-toggle="pill" href="#custom-tabs-two-messages" role="tab" aria-controls="custom-tabs-two-messages" aria-selected="false">Consumption</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="custom-tabs-two-settings-tab" data-toggle="pill" href="#custom-tabs-two-settings" role="tab" aria-controls="custom-tabs-two-settings" aria-selected="false"><label id="StyleName"></label>Test</a>
+                        </li>*@
+                    <li class="nav-item">
+                        <label class="control-label float-right" style="margin-top:5px">Production Unit:</label>
+                    </li>
+                    <li>
+                        <select class="form-control select2" style="width: 100%;" id="FactoryId" disabled>
+                            <option value="">-----Select Factory-----</option>
+                        </select>
+                    </li>
+
+                </ul>
+            </div>
+            <div class="card-body" style="height:100%">
+                <div class="tab-content" id="custom-tabs-two-tabContent">
+                    <div class="tab-pane fade show active col-md-12" id="custom-tabs-two-home" role="tabpanel" aria-labelledby="custom-tabs-two-home-tab">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="orderToDate">Requisition Date:</label>
+                                    @*<input type="date" data-date-format="DD MMMM YYYY" class="form-control" id="orderToDate" placeholder="Enter Date">*@
+                                    <input type="text" class="form-control" id="IssueDate" disabled />
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label">To Factory:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <select class="form-control select2" style="width: 100%;" id="ProUnit" onchange="" disabled>
+                                        <option value="">--Select Factory--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label">Through Person:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="text" class="form-control" id="TroPerson" />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Remarks</label>
+                                    <textarea class="form-control" id="remarks" rows="1" placeholder="Enter ..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:10px">
+                            <div class="col-md-5 col-xs-5" id="DivStlList">
+
+                                <div class="col-md-12 col-xs-12 text-center" id="testSpan" style="display: none">
+
+                                    <span>
+                                        Please wait Data is loading -
+                                        <img src="~/assets/img/dataTableLoader.gif" />
+                                    </span>
+
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <span class="arrow">&#8611;</span>
+                            </div>
+                            <div class="col-md-3 col-xs-3">
+
+                                <div class="card card-primary">
+                                    <div class="card-header" style="height:40px">
+                                        <div class="col-md-12">
+                                            <h6><span class="fa fa-list"></span> Po Wise Qty-Bag List</h6>
+                                        </div>
+                                    </div>
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+                                    <form>
+                                        <div class="card-body  table-responsive p-0" style="height:345px;">
+                                            @*style="height: 300px;"*@
+
+                                            <table class="table  table-info table-head-fixed text-nowrap" id="tblGoingToWashBagList">
+                                                <thead style=" position: sticky;z-index: 12;top: 0;background-color:darkcyan;color:white">
+
+                                                    <tr>
+                                                        <td style="width:1px">Buyer</td>
+                                                        <td style="width:1px">Style</td>
+                                                        <td style="width:1px">PO. No</td>
+                                                        <td style="width:1px">P Name</td>
+                                                        <td style="width:1px">Send Qty</td>
+                                                        <td style="width:1px">Bag Qty</td>
+
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                </tbody>
+                                                <tfoot>
+
+                                                </tfoot>
+
+
+
+                                            </table>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-xs-3">
+
+                                <div class="card card-primary">
+                                    <div class="card-header" style="height:40px">
+                                        <div class="col-md-12">
+                                            <h6><span class="fa fa-list"></span> Going To Wash Area</h6>
+                                        </div>
+                                    </div>
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+                                    <form>
+                                        <div class="card-body  table-responsive p-0" style="height:345px;">
+                                            @*style="height: 300px;"*@
+
+                                            <table class="table  table-info table-head-fixed text-nowrap" id="tblGoingToWash">
+                                                <thead style=" position: sticky;z-index: 12;top: 0;background-color:darkcyan;color:white">
+                                                    <tr>
+                                                        <td colspan="5"> Total:</td>
+                                                        <td id="TotalSendWashQty"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="width:1px">Buyer</td>
+                                                        <td style="width:1px">Style</td>
+                                                        <td style="width:1px">PO. No</td>
+                                                        <td style="width:1px">P. Name</td>
+                                                        <td style="width:1px">Size</td>
+                                                        <td style="width:1px">Send Qty</td>
+
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                </tbody>
+                                                <tfoot>
+
+                                                </tfoot>
+
+
+
+                                            </table>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 float-right">
+                                <button class="button btn-info float-right" onclick="SaveSendToWash(); return false;">
+                                    <span class="plus-icon">+Save</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="tab-pane fade" id="custom-tabs-two-profile" role="tabpanel" aria-labelledby="custom-tabs-two-profile-tab">
+                        <div class="row col-md-12">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="orderToDate">Send Date:</label>
+                                    @*<input type="date" data-date-format="DD MMMM YYYY" class="form-control" id="orderToDate" placeholder="Enter Date">*@
+                                    <input type="date" class="form-control" id="SearchDate" />
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="row col-md-12" style="margin-top:10px" id="SendToWashListDiv">
+
+                        </div>
+
+                    </div>
+                    <div class="tab-pane fade" id="custom-tabs-two-messages" role="tabpanel" aria-labelledby="custom-tabs-two-messages-tab">
+
+                    </div>
+                    <div class="tab-pane fade" id="custom-tabs-two-settings" role="tabpanel" aria-labelledby="custom-tabs-two-settings-tab">
+                        Pellentesque vestibulum commodo nibh nec blandit. Maecenas neque magna, iaculis tempus turpis ac, ornare sodales tellus. Mauris eget blandit dolor. Quisque tincidunt venenatis vulputate. Morbi euismod molestie tristique. Vestibulum consectetur dolor a vestibulum pharetra. Donec interdum placerat urna nec pharetra. Etiam eget dapibus orci, eget aliquet urna. Nunc at consequat diam. Nunc et felis ut nisl commodo dignissim. In hac habitasse platea dictumst. Praesent imperdiet accumsan ex sit amet facilisis.
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="card-footer">
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="modal fadeInUp" id="SizeSetModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header card-header">
+                    <h4 class="modal-title" id="headderId">Send To Wash</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12" id="SizeSetBody">
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+    <div class="modal fadeInUp" id="WashDetailsModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header card-header">
+                    <h4 class="modal-title" id="headderId">Send To Wash Details List</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12" id="DetailsBody">
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $(function () {
+
+
+            LoadFactory("ProUnit");
+            LoadFactory("FactoryId");
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+            $('#ProUnit').val(1).trigger('change');
+            $('#IssueDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+            GetStyleForReq();
+            $('#btnAddRow').click(function () {
+                // Sample data
+                let orderId = Math.floor(Math.random() * 1000);
+                let productName = 'Sweater';
+                let quantity = Math.floor(Math.random() * 100) + 1;
+                let status = 'Going to Wash';
+                let date = new Date().toLocaleDateString();
+
+                // Add row to DataTable
+                table.row.add([orderId, productName, quantity, status, date]).draw(false);
+            });
+        });
+
+        function GetStyleForReq() {
+
+
+            debugger;
+             var urlpath = '@Url.Action("SendToWashStyleList", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { },
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#testSpan').show();
+                     $("#DivStlList").empty();
+
+                 },
+                success: function (result) {
+
+                    $("#DivStlList").html(result);
+                    $('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                    $('#tblStyleList').DataTable({
+                        "lengthMenu": [[-1], ["All"]]
+                    });
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+            }
+
+            function GetStyleSizeForWash(element, poId) {
+                var sendQty = isNaN(parseInt($(element).closest("tr").find('.sendWashQty').val())) ? 0 : parseInt($(element).closest("tr").find('.sendWashQty').val());
+                if (sendQty == 0) {
+                    toastr.warning('Please give the Send Qty');
+                    return false;
+                } else {
+
+                    var myPoId = poId;
+            debugger;
+             var urlpath = '@Url.Action("SendToWashStyleSizeList", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { poId: poId},
+                 dataType: "html",
+                 beforeSend: function () {
+
+                     $("#SizeSetBody").empty();
+
+                 },
+                success: function (result) {
+
+                    $('#SizeSetModal').modal({ backdrop: 'static', keyboard: false });
+                    $("#SizeSetBody").html(result);
+
+                    GetStyleSetList(poId);
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+                    $('#TotalQtyToWash').val(sendQty);
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+             });
+                }
+            }
+
+        function GetStyleSetList( poId) {
+
+             var urlpath = '@Url.Action("GetStyleSetList", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: poId},
+                 dataType: "html",
+                 beforeSend: function () {
+
+                     $("#StyleSetPartDiv").empty();
+
+                 },
+                success: function (result) {
+
+
+                    $("#StyleSetPartDiv").html(result);
+
+
+                },
+
+                complete: function () {
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+             });
+
+            }
+
+
+
+
+            function TotalSumSizeVal(element) {
+                var total = 0;
+                debugger;
+                var sendQty = parseInt( $(element).find('.sendWashSizeQty').val());
+                var sizyeQty = parseInt($(element).find('.sizeQty').text());
+                if (sizyeQty < sendQty) {
+                    toastr.warning('Please give the valid Qty');
+                    $(element).find('.sendWashSizeQty').val('');
+                }
+
+                $('#PoSizeList tbody tr').each(function (i) {
+                    //var value = parseInt($('#reqMachine' + i).val());
+                    var value = parseInt($(this).find('.sendWashSizeQty').val());
+
+                    if (!isNaN(value)) {
+                        total += value;
+                    }
+                });
+                totalPoQty = $('#TotalQtyToWash').val();
+
+                if (totalPoQty < total) {
+                    toastr.warning("Invalid Input");
+                    $('#PoSizeList tbody tr').each(function (i) {
+
+                        $(this).find('.sendWashSizeQty').val('');
+
+
+                    });
+                }
+            }
+            function ValidationQty(element) {
+                debugger
+                var totalLinkQty = parseInt($(element).closest("tr").find('.linkingQty').text());
+                var totalInputQty = parseInt($(element).closest("tr").find('.sendWashQty').val());
+
+                if (totalLinkQty < totalInputQty) {
+                    toastr.warning('Please give the valid Qty');
+                    $(element).closest("tr").find('.sendWashQty').val('');
+                }
+        }
+        function TempListForWash() {
+            debugger;
+            var bag = isNaN(parseInt($('#NoOfBag').val())) ? 0 : parseInt( $('#NoOfBag').val());
+            if (bag == 0) {
+                toastr.warning('Please give the bag Qty');
+                return false;
+            }
+            $('#tblGoingToWash tbody .dataTables_empty').remove();
+            $('#PoSizeList tbody tr').each(function (i) {
+                if (parseInt($(this).find('.sendWashSizeQty').val()) > 0) {
+                    let styleId = $(this).find('.StyleId').text();
+                    let styleName = $(this).find('.StyleName').text();
+                    let poId = $(this).find('.poId').text();
+                    let poName = $(this).find('.poName').text();
+                    let sizeId = $(this).find('.SizeCode').text();
+                    let sizeName = $(this).find('.SizeName').text();
+                    let SendQty = $(this).find('.sendWashSizeQty').val();
+                    let Buyer = $(this).find('.Buyer').text();
+                    let goodsId = $('input[name="customRadio"]:checked').val();
+                    let goodsName = $("input[name='customRadio']:checked").next('label').text().trim();
+                    // Add row to the table
+                    $('#tblGoingToWash tbody').append(
+                        `<tr>
+                    <td class="sizeStyleId"  hidden>${styleId}</td>
+                    <td class="sizePoId"  hidden>${poId}</td>
+                    <td class="washSizeId"  hidden>${sizeId}</td>
+                    <td class="goodsId"  hidden>${goodsId}</td>
+                    <td>${Buyer}</td>
+                    <td>${styleName}</td>
+                    <td>${poName}</td>
+                    <td>${goodsName}</td>
+                    <td>${sizeName}</td>
+                    <td class="SizeSendQtyId">${SendQty}</td>
+                </tr>`
+                    );
+                }
+
+
+            });
+
+            let total = 0;
+            $('#tblGoingToWash tbody tr').each(function () {
+                let qty = parseInt($(this).find('td:eq(9)').text()) || 0;
+                total += qty;
+            });
+            $('#TotalSendWashQty').text(total);
+            let buyer = $('#PoSizeList tbody .Buyer:first').text();
+            let style = $('#PoSizeList tbody .StyleName:first').text();
+            let styleId = $('#PoSizeList tbody .StyleId:first').text();
+            let poId = $('#PoSizeList tbody .poId:first').text();
+            let po = $('#PoSizeList tbody .poName:first').text();
+            let bagQty = $('#NoOfBag').val();
+            let poQty = $('#TotalQtyToWash').val();
+            let goodsId = $('input[name="customRadio"]:checked').val();
+            let goodsName = $("input[name='customRadio']:checked").next('label').text().trim();;
+            $('#tblGoingToWashBagList tbody').append(
+                `<tr>
+
+                    <td class="washStyleId" hidden>${styleId}</td>
+                    <td class="washPoId"  hidden>${poId}</td>
+                    <td class="goodsId"  hidden>${goodsId}</td>
+                    <td>${buyer}</td>
+                    <td>${style}</td>
+                    <td>${po}</td>
+                    <td>${goodsName}</td>
+                    <td class="washPoQty" >${poQty}</td>
+                    <td class="washBagQty" >${bagQty}</td>
+                </tr>`
+            );
+
+            //$('#SizeSetModal').toggle();
+            //$('#SizeSetModal').hide();
+            //$('#SizeSetModal').fadeOut();
+            $('#SizeSetModal').modal('hide');
+            $('.modal-backdrop').remove();
+        }
+        function SaveSendToWash() {
+            debugger;
+            var sendDate = $('#IssueDate').val();
+            var fromFactory = $('#FactoryId').val();
+            var toFactory = $('#ProUnit').val();
+            var throughPerson = $('#TroPerson').val();
+            var remarks = $('#remarks').val();
+            if (throughPerson == '') {
+                toastr.warning('Please give the valid Qty');
+                return false;
+            }
+            else {
+                var DetailsSet = [];
+                var SizeSet = [];
+                $("#tblGoingToWashBagList tbody tr").each(function (index) {
+
+                    StyleId = parseInt($(this).find('.washStyleId').text());
+                    PoId = parseInt($(this).find('.washPoId').text());
+                    SendToWashQty = parseInt($(this).find('.washPoQty').text());
+                    NumberOfBag = parseInt($(this).find('.washBagQty').text());
+                    GoodsId = parseInt($(this).find('.goodsId').text());
+
+                    DetailsSet.push({
+                        StyleId: StyleId,
+                        PoId: PoId,
+                        SendToWashQty: SendToWashQty,
+                        NumberOfBag: NumberOfBag,
+                        GoodsItemId: GoodsId
+                    });
+                });
+                $("#tblGoingToWash tbody tr").each(function (index) {
+
+                        sStyleId = parseInt($(this).find('.sizeStyleId').text());
+                        sPoId = parseInt($(this).find('.sizePoId').text());
+                        sSizeId = parseInt($(this).find('.washSizeId').text());
+                        sWashSizeQty = parseInt($(this).find('.SizeSendQtyId').text());
+                    GoodsId = parseInt($(this).find('.goodsId').text());
+
+                        SizeSet.push({
+                            StyleId: sStyleId,
+                            PoId: sPoId,
+                            SizeId: sSizeId,
+                            GoodsItemId: GoodsId,
+                            WashSizeQty: sWashSizeQty
+                        });
+                    });
+                    var obj = {
+                        SendDate: sendDate,
+                        FromFactory: fromFactory,
+                        ToFactory: toFactory,
+                        ThroughPerson: throughPerson,
+                        Remarks: remarks,
+                        SendToWashDetailsList: DetailsSet,
+                        SendToWashSizeSubDetailsList: SizeSet
+
+                    };
+
+                    debugger;
+                    $.ajax({
+                        type: "POST",
+                        url: apiHeader + 'api/Linking/SaveSendToWash',
+                        contentType: "application/json;charset=utf-8",
+                        data: JSON.stringify(obj),
+                        success: function (result) {
+                            debugger;
+                            if (result[0].SendToWashId>0) {
+                                toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                        window.open(reprotAPIHeader + "Report/DaillyAllSendToWashChallan?ChallanId=" + result[0].SendToWashId, '_blank');
+                                        window.location.reload();
+                                    }
+                                }
+                            );
+
+
+                            } else {
+                                toastr.warning('problems finding.');
+                            }
+
+                        },
+
+                        complete: function () {
+                            debugger;
+
+                            $('#cardNo').val("");
+                            $('#knQty').val("");
+                            $('#knttProId').val(0);
+
+                        },
+                        error: function (errormessage) {
+                            alert(errormessage.responseText);
+                        }
+                    });
+
+                }
+        }
+
+        function GetSendToLinkingList() {
+            var linkingUnit = $("#FactoryId").val();
+            var sendDate = $("#SearchDate").val();
+
+            debugger;
+             var urlpath = '@Url.Action("DailySendToWashList", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { fromFactory: linkingUnit, sendDate: sendDate },
+                 dataType: "html",
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#SendToWashListDiv").empty();
+
+                 },
+                success: function (result) {
+
+                    $("#SendToWashListDiv").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                    $('#SendToWashListId').DataTable({
+                        "lengthMenu": [[-1], ["All"]]
+                    });
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+        function modalCallDetailsLis( code) {
+
+            $('#WashDetailsModal').modal({ backdrop: 'static', keyboard: false });
+
+             var urlpath = '@Url.Action("SendToWashListDetails", "PartialView")';
+           $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+               data: { washId: code},
+                 dataType: "html",
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#DetailsBody").empty();
+
+                 },
+                success: function (result) {
+
+                    $("#DetailsBody").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                    //$('#SendToWashListId').DataTable({
+                    //    "lengthMenu": [[-1], ["All"]]
+                    //});
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+    </script>
+}

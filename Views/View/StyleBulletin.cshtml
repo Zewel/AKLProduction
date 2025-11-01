@@ -1,0 +1,399 @@
+﻿
+
+
+<style>
+    body {
+        padding: 2rem 0rem;
+    }
+
+    .table-row-selected {
+        background-color: yellowgreen !important;
+    }
+</style>
+<div class="container-fluid">
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="card-title"><span class="fa fa-info "></span> Production Size Set</h3>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label float-right">Production Unit:</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control select2" style="width: 100%;" id="FactoryId" onchange="" disabled>
+                        <option value="">--Select Store--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+
+
+                    <div class="col-md-12">
+                        <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+                            <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Style Operation Bulletin:</legend>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">StyleList:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <select class="form-control select2" style="width: 100%;" id="styleId" onchange="GetAllProductionList()">
+                                        </select>
+
+                                    </div>
+                                    <input type="hidden" id="createBy" value="0" />
+                                    <input type="hidden" id="createDate" value="@DateTime.Now" />
+                                    <input type="hidden" id="LinkingOperationId" value="0" />
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Linking Smv:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="LinkingIESmv" />
+
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Linking TGT/Hr:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="LinkingTGTHr" />
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Linking Mcn. Req.:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="LinkingMcnReq" />
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">LinkingOperator Req. :<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="LinkingOpReq" />
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                                <div class="offset-3 col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Trimming Smv:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="TrimmingIESmv" />
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Trimming TGT/Hr:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="TrimmingTGTHr" />
+
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Trimming Mcn/Req:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="TrimmingMcnReq" />
+
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Trimming Operator Req:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="TrimmingOpReq" />
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </fieldset>
+
+
+                    </div>
+
+                </div>
+                <div id="demo"></div>
+
+            </form>
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-8">
+                    <label class="control-label" style="color:red" id="totalLabel"></label>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" onclick="Save()" id="processButton" class="float-right btn btn-primary">Submit</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="" id="productionListDiv"></div>
+</div>
+
+@section Scripts{
+    <script>
+        $(function () {
+
+
+            $('#IssueDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            $('#ReceiptDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            LoadFactory("FactoryId");
+
+            LoadStyle("styleId");
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+            GetAllProductionList();
+
+        });
+
+
+        function LoadStyle(elementId) {
+            debugger;
+            var knDate = $("#currentDate").val();
+            $.ajax({
+                url: apiHeader + 'api/KnnitProduction/GetAllKnnitStyle/' + knDate,
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+                    debugger;
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        $('#' + elementId + '').append("<option value=0>--Select Style--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].stylecode).html(result[i].StyleNumber));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+
+        function Validation() {
+
+            if ($('#styleId').val() == 0 || $('#styleId').val() == "") {
+                toastr.warning('Please Select the style.');
+                return false;
+            }
+            if ($('#LinkingIESmv').val() == 0 || $('#LinkingIESmv').val() == "") {
+                toastr.warning('Please give The Linking SMV.');
+                return false;
+            }
+            if ($('#LinkingTGTHr').val() == 0 || $('#LinkingTGTHr').val() == "") {
+                toastr.warning('Please Give The TGT/Hr.');
+                return false;
+            }
+            if ($('#LinkingMcnReq').val() == 0 || $('#LinkingMcnReq').val() == "") {
+                toastr.warning('Please give The Total Linking Machine');
+                return false;
+            }
+            if ($('#LinkingOpReq').val() == 0 || $('#LinkingOpReq').val() == "") {
+                toastr.warning('Please give the Total Linking Operator');
+                return false;
+            }
+            if ($('#TrimmingIESmv').val() == 0 || $('#TrimmingIESmv').val() == "") {
+                toastr.warning('Please give the Trimming SMV');
+                return false;
+            }
+            if ($('#TrimmingTGTHr').val() == 0 || $('#TrimmingTGTHr').val() == "") {
+                toastr.warning('Please give the TGT/Hr');
+                return false;
+            }
+            if ($('#TrimmingMcnReq').val() == 0 || $('#TrimmingMcnReq').val() == "") {
+                toastr.warning('Please give the Total Trimming Machine');
+                return false;
+            }
+            if ($('#TrimmingOpReq').val() == 0 || $('#TrimmingOpReq').val() == "") {
+                toastr.warning('Please give the total Trimming Opetrator');
+                return false;
+            }
+
+            return true;
+        }
+
+        function Save() {
+            if (Validation() == true) {
+
+                $('#processButton').prop("disabled", true);
+                debugger;
+               var obj = {
+                   LinkingOperationId: $('#LinkingOperationId').val(),
+                   StyleCode: $('#styleId').val(),
+                   LinkingIESmv: $('#LinkingIESmv').val(),
+                   LinkingTGTHr: $('#LinkingTGTHr').val(),
+                   LinkingMcnReq: $('#LinkingMcnReq').val(),
+                   LinkingOpReq: $('#LinkingOpReq').val(),
+                   TrimmingIESmv: $('#TrimmingIESmv').val(),
+                   TrimmingTGTHr: $('#TrimmingTGTHr').val(),
+                   TrimmingMcnReq: $('#TrimmingMcnReq').val(),
+                   TrimmingOpReq: $('#TrimmingOpReq').val(),
+                   CreateBy: $('#createBy').val(),
+                   CreateDate: $('#createDate').val()
+                };
+                debugger;
+
+                $.ajax({
+                    type: "POST",
+                    url: apiHeader + 'api/Linking/SaveStyleBullelin',
+                    contentType: "application/json;charset=utf-8",
+                    data: JSON.stringify(obj),
+                    success: function (result) {
+                        debugger;
+                        if (result == 1) {
+                            toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                       // window.location.reload();
+                                         //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+
+                            $('#processButton').prop("disabled", false);
+                            $("#totalLabel").text("");
+
+
+                        } else if (result == 2) {
+                            toastr.success(
+                                'Update SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                       // window.location.reload();
+                                         //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+                            $('#processButton').prop("disabled", false);
+                            $("#totalLabel").text("");
+                            GetAllProductionList();
+                        }else{
+                            toastr.warning('problems finding.');
+                        }
+
+                    },
+
+                    complete: function () {
+                        debugger;
+                        $('#styleId').val(0).trigger('change');
+                        $('#LinkingOperationId').val(0);
+                        $('#LinkingIESmv').val('');
+                        $('#LinkingTGTHr').val('');
+                        $('#LinkingMcnReq').val('');
+                        $('#LinkingOpReq').val('');
+                        $('#TrimmingIESmv').val('');
+                        $('#TrimmingTGTHr').val('');
+                        $('#TrimmingMcnReq').val('');
+                        $('#TrimmingOpReq').val('');
+                        GetAllProductionList();
+
+                    },
+                    error: function (errormessage) {
+                        //alert(errormessage.responseText);
+                        toastr.error("Data Not Save/Duplicate Data!!");
+                        $('#processButton').prop("disabled", false);
+                    }
+                });
+
+            }
+        }
+
+        function GetAllProductionList() {
+            debugger;
+            var styleCode = isNaN(parseInt($('#styleId').val())) ? 0 : parseInt($('#styleId').val());
+             var urlpath = '@Url.Action("GetLinkingBulletinList", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleCode},
+                 dataType: "html",
+                 async: false,
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#StyleListView").empty();
+                 },
+                success: function (result) {
+
+                    $("#productionListDiv").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+
+
+        function EditRow(element) {
+            var linkOpId = parseInt($(element).closest("tr").find('.linkingOperationId').text());
+            var stlId = parseInt($(element).closest("tr").find('.styleId').text());
+            var linkSmv = parseInt($(element).closest("tr").find('.linkSMV').text());
+            var linktgtHr = parseInt($(element).closest("tr").find('.LinktgtHR').text());
+            var linkMcn = $(element).closest("tr").find('.linkMcn').text();
+            var linkMan = parseInt($(element).closest("tr").find('.linkMan').text());
+            var trmSMV = parseInt($(element).closest("tr").find('.trmSMV').text());
+            var tgtHr = parseInt($(element).closest("tr").find('.tgtHr').text());
+            var trmMcn = parseInt($(element).closest("tr").find('.trmMcn').text());
+            var trmMan = parseInt($(element).closest("tr").find('.TrmMan').text());
+            $('#styleId').val(stlId).trigger('change');
+            $('#LinkingOperationId').val(linkOpId);
+            $('#LinkingIESmv').val(linkSmv);
+            $('#LinkingTGTHr').val(linktgtHr);
+            $('#LinkingMcnReq').val(linkMcn);
+            $('#LinkingOpReq').val(linkMan);
+            $('#TrimmingIESmv').val(trmSMV);
+            $('#TrimmingTGTHr').val(tgtHr);
+            $('#TrimmingMcnReq').val(trmMcn);
+            $('#TrimmingOpReq').val(trmMan);
+            debugger;
+            if (isActive == "True") {
+                $("#isActiveCk").prop('checked', true);
+            }
+        }
+
+    </script>
+}

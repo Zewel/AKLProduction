@@ -1,0 +1,767 @@
+﻿
+<div class="container-fluid">
+
+    <div class="card card-primary">
+        <!-- Header -->
+        <div class="card-header py-2">
+            <h5 class="card-title mb-0">
+                <i class="fa fa-search"></i> BOM CHeck Info
+            </h5>
+            <h5><button type="submit" onclick="ShowModal();" id="processButton" class="float-right btn btn-primary" style="border-radius:50%"><span class="fa fa-search"></span></button></h5>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+            <form>
+                <div class="row">
+
+                    <!-- Left Section -->
+
+                    <div class="col-md-12 col-lg-12 col-xl-12 col-xs-12">
+                        <div class="row">
+                            <div class="col-md-12 col-lg-12 col-xl-12 col-xs-12">
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <fieldset class="border rounded p-2 bg-light">
+                                            <legend class="legend-title">Style Info</legend>
+                                            <div class="col-md-12" id="styleDesc">
+
+                                            </div>
+
+                                        </fieldset>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <fieldset class="border rounded p-2 bg-light mb-3">
+                                            <legend class="legend-title">Missing Info</legend>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label for="orderToDate">M. Category</label>
+                                                    <select class="form-control select2 CataOptionId" onchange="GetSubCateList()" style="width: 100%;" id="CataOpId">
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="orderToDate">Sub. Category</label>
+                                                    <select class="form-control select2 CataOptionId" style="width: 100%;" id="SubCataOpId">
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label for="FactoryId">Color</label>
+                                                    <input type="text" class="search form-control float-right" placeholder="Search Style..." id="colorId" />
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label for="FactoryId">App.Qty</label>
+                                                    <input type="number" class="search form-control float-right" placeholder="Search Style..." id="ApxQty" />
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label for="FactoryId">Remarks</label>
+                                                    <input type="text" class="search form-control float-right" placeholder="Search Style..." id="MissCateRem" />
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <button class="button  btn-info" data-toggle="tooltip" data-placement="top" title="Search Style" style="border-radius:50%; margin-top:25px" onclick="AddRow(); return false"><span class="fa fa-plus"></span></button>
+                                                </div>
+                                            </div>
+
+
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <fieldset class="border rounded p-2 bg-light">
+                                            <legend class="legend-title">Missing Item List</legend>
+                                            <div class="table-responsive" style="max-height:30vh; overflow:auto;">
+                                                <table class="table table-bordered table-hover" id="MissItemList">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width:20%;">M./Catagory</th>
+                                                            <th style="width:25%;">Sb./Catagorty</th>
+                                                            <th style="width:20%;">Color</th>
+                                                            <th style="width:15%;">Apx./Qty</th>
+                                                            <th style="width:15%;">Remarks</th>
+                                                            <th style="width:5%;">Del</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- Right Section -->
+                            <div class="col-md-12 col-lg-12 col-xl-12 col-xs-12">
+                                <fieldset class="border rounded p-2 bg-light">
+                                    <legend class="legend-title">BOM Analysis Info <button type="submit" onclick="Save()" class="btn btn-sm btn-primary float-right">Submit</button></legend>
+
+                                    <div class="card card-info card-tabs">
+                                        <div class="card-header p-0">
+                                            <ul class="nav nav-tabs small" role="tablist">
+                                                <li class="pt-2 px-3"><h3 class="card-title">BOM Check Info</h3></li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link active" id="custom-tabs-two-home-tab" data-toggle="pill" href="#custom-tabs-two-home" role="tab" aria-controls="custom-tabs-two-home" aria-selected="true">BOM Check</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-profile-tab" data-toggle="pill" href="#custom-tabs-two-profile" role="tab" aria-controls="custom-tabs-two-profile" aria-selected="false">Consumption</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-messages-tab" data-toggle="pill" href="#custom-tabs-two-messages" role="tab" aria-controls="custom-tabs-two-messages" aria-selected="false">GRN</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-settings-tab" data-toggle="pill" href="#custom-tabs-two-settings" role="tab" aria-controls="custom-tabs-two-settings" aria-selected="false">BOM</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-settings-tab" data-toggle="pill" href="#custom-tabs-two-costing" role="tab" aria-controls="custom-tabs-two-costing" aria-selected="false">Costing</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-settings-tab" data-toggle="pill" href="#custom-tabs-two-image" role="tab" aria-controls="custom-tabs-two-image" aria-selected="false">Image</a>
+                                                </li>
+
+                                            </ul>
+
+                                        </div>
+                                        <div class="card-body p-2">
+                                            <div class="tab-content" id="custom-tabs-two-tabContent">
+                                                <div class="tab-pane fade show active" id="custom-tabs-two-home" role="tabpanel" aria-labelledby="custom-tabs-two-home-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-profile" role="tabpanel" aria-labelledby="custom-tabs-two-profile-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-messages" role="tabpanel" aria-labelledby="custom-tabs-two-messages-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-settings" role="tabpanel" aria-labelledby="custom-tabs-two-settings-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-costing" role="tabpanel" aria-labelledby="custom-tabs-two-settings-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-image" role="tabpanel" aria-labelledby="custom-tabs-two-settings-tab">
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-2" id="GrnSpan" style="display:none">
+                                        <div class="spinner-border text-info" role="status"></div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer py-2">
+
+        </div>
+    </div>
+    <div class="modal fadeInUp" id="modal-sm">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header card-header" style="background-color:dodgerblue">
+                    <h5 class="modal-title" id="headderId">Create Planning Slot</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12" id="summaryBody">
+                        <fieldset class="border rounded p-2 bg-light mb-3">
+                            <legend class="legend-title">Search Info</legend>
+                            <div class="form-row">
+
+                                <div class="form-group col-md-12">
+                                    <label for="FactoryId">Style</label>
+                                    <input type="text" class="search form-control float-right" placeholder="Search Style..." id="styleId" />
+                                </div>
+
+
+                            </div>
+                            <div class="form-row">
+                                <div class=" col-md-5">
+                                    <label for="orderToDate">From Date</label>
+                                    <input type="date" class="form-control form-control-sm" id="orderToDate">
+                                </div>
+
+                                <div class=" col-md-5">
+                                    <label for="orderReqDate">To Date</label>
+                                    <input type="date" class="form-control form-control-sm" id="orderReqDate">
+                                </div>
+
+                                <div class=" col-md-2">
+                                    <button class="button  btn-success" data-toggle="tooltip" data-placement="top" title="Search Style" style="border-radius:50%; margin-top:25px" onclick="GetStyleForBOMC(); return false"><span class="fa fa-search"></span></button>
+                                    <button class="button btn-info" data-toggle="tooltip" data-placement="top" title="Search Style" style="border-radius:50%; margin-top:25px; float:right"  onclick="ExportAllData_HTML()"> <span class=" fa fa-print"></span></button>
+                                </div>
+                            </div>
+
+                        </fieldset>
+
+                        <!-- Style Info -->
+                        <fieldset class="border rounded p-2 bg-light">
+                            <legend class="legend-title">Style Info</legend>
+                            <div id="styleInfo" class="row"></div>
+                            <div class="text-center" id="testSpan" style="display:none">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Close</button>
+                    @*<button type="submit" class="btn btn-info" onclick="SaveCreateSlot()">Save</button>*@
+                    @*<input class="submit" type="submit" value="SUBMIT">*@
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .legend-title {
+        font-size: 0.9rem;
+        padding: 3px 8px;
+        color: #fff;
+        background-color: mediumpurple;
+        border-radius: 4px;
+    }
+
+    label {
+        font-size: 0.6rem;
+        font-weight: 600;
+    }
+
+    .form-control-sm, .select2 {
+        font-size: 0.65rem;
+    }
+    .ui-autocomplete {
+        z-index: 9999 !important;
+    }
+</style>
+
+
+@section Scripts{
+    <script>
+        //mobiscroll.setOptions({
+        //    theme: 'ios',
+        //    themeVariant: 'light'
+        //});
+        $(function () {
+
+
+            //
+            LoadItemMasterCategory("CataOpId");
+
+            //$('#orderDiv').hide();
+            $('#deliveryDiv').hide();
+            $('#bologna-list a').on('click', function (e) {
+                e.preventDefault()
+                $(this).tab('show')
+            })
+            var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
+            triggerTabList.forEach(function (triggerEl) {
+                var tabTrigger = new bootstrap.Tab(triggerEl)
+
+                triggerEl.addEventListener('click', function (event) {
+                    event.preventDefault()
+                    tabTrigger.show()
+                })
+            })
+
+            $('#modal-sm').on('shown.bs.modal', function () {
+                var $modal = $(this);
+                var $input = $modal.find('#styleId');
+
+                // Destroy old autocomplete if already initialized
+                if ($input.data('ui-autocomplete')) {
+                    $input.autocomplete('destroy');
+                }
+
+                // Initialize autocomplete
+                $input.autocomplete({
+                    minLength: 0,               // 0 allows search on focus
+                    appendTo: $modal,           // keep dropdown inside modal
+                    source: function (request, response) {
+                        $.ajax({
+                            url: apiHeader + "api/Common/GetStlNo/" + request.term,
+                            dataType: "json",
+                            success: function (data) {
+                                var stlList = $.map(data, function (item) {
+                                    return item.StlDesc;
+                                });
+                                response(stlList);
+                            },
+                            error: function () {
+                                response([]);
+                            }
+                        });
+                    }
+                });
+
+                // Trigger search immediately when modal opens
+                $input.autocomplete("search", "");
+
+                // Ensure dropdown appears above modal
+                $('.ui-autocomplete').css('z-index', 1051);
+            });
+           
+
+        });
+
+        function GetSubCateList() {
+            var mCateId = $('#CataOpId').val();
+            debugger;
+            if (mCateId > 0 || mCateId != "") {
+
+                LoadItemSubCategory("SubCataOpId", mCateId);
+            }
+        }
+
+        function GetStyleForBOMC() {
+
+            var style = $('#styleId').val();
+            var fromDate = $('#orderToDate').val();
+            var toDate = $('#orderReqDate').val();
+
+            debugger;
+             var urlpath = '@Url.Action("StyleListForBOMCheck", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleNo: style, fromDate: fromDate, toDate: toDate},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#testSpan').show();
+                     $("#styleListForBOM").empty();
+                     $("#styleInfo").empty();
+                     
+                     
+
+                 },
+                 success: function (result) {
+                     debugger;
+                    $("#styleInfo").html(result);
+                    $('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+        function StyleGRNList(styleId)
+        {
+
+            $('#modal-sm').modal('toggle');
+            debugger;
+             var urlpath = '@Url.Action("GetBOMCheckList", "PartialView")';
+             var urlpath1 = '@Url.Action("GetBOMConsamption", "PartialView")';
+             var urlpath2 = '@Url.Action("GetBOMGRN", "PartialView")';
+             var urlpath3 = '@Url.Action("GetBOMStyleInfo", "PartialView")';
+            var urlpath4 = '@Url.Action("GetBOMBoM", "PartialView")';
+            var urlpath5 = '@Url.Action("GetBOMCosting", "PartialView")';
+            var urlpath6 = '@Url.Action("GetBOMImage", "PartialView")';
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-home").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-home").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+             $.ajax({
+                type: "GET",
+                 url: urlpath1,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-profile").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-profile").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+             $.ajax({
+                type: "GET",
+                 url: urlpath2,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-messages").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-messages").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+             });
+            $.ajax({
+                type: "GET",
+                 url: urlpath4,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-settings").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-settings").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+            $.ajax({
+                type: "GET",
+                 url: urlpath5,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-costing").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-costing").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+            $.ajax({
+                type: "GET",
+                 url: urlpath6,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-image").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-image").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+             });
+            $.ajax({
+                type: "GET",
+                 url: urlpath3,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#styleDesc").empty();
+                 },
+                success: function (result) {
+
+                    $("#styleDesc").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+
+        function RadioInput() {
+            debugger;
+            var inputValue = parseInt($('input[name="r1"]:checked').val());
+            if (inputValue == 1) {
+                $('#orderDiv').show();
+                $('#deliveryDiv').hide();
+                $('#deliveryFromDate').val("");
+                $('#deliveryToDate').val("");
+            } else {
+                $('#orderFromDate').val("");
+                $('#orderToDate').val("");
+                $('#orderDiv').hide();
+                $('#deliveryDiv').show();
+            }
+        }
+        function ExportAllData_HTML() {
+            var wb = { SheetNames: [], Sheets: {} };
+            var ws9 = XLSX.utils.table_to_sheet(document.getElementById('exportStylelList'), { raw: true });
+            wb.SheetNames.push('Temp Table'); wb.Sheets["Temp Table"] = ws9;
+            XLSX.writeFile(wb, "myTemp.xlsx", { cellStyles: true });
+        }
+
+        function ShowModal() {
+            debugger
+            $('#modal-sm').modal({ backdrop: 'static', keyboard: false });
+            GetStyleForBOMC();
+
+           
+        }
+
+        function AddRow() {
+
+
+            var mCate = $("#CataOpId").val();
+            var sbCate = $("#SubCataOpId").val();
+            let mCatetext = $("#CataOpId option:selected").text();
+            let sbCatetext = $("#SubCataOpId option:selected").text();
+            var color = $("#colorId").val();
+            var appQty = $("#ApxQty").val();
+            var missRemarks = $("#MissCateRem").val();
+
+            if (mCate == null || mCate < 0 || mCate == "") {
+                alert("--Please Select Master Category--");
+                return;
+            }
+
+            if (sbCate == null || sbCate < 0 || sbCate == "") {
+                alert("--Please Select Sub Category--");
+                return;
+            }
+            debugger;
+            var rowCountItem = parseInt($('#MissItemList tbody tr').length);
+                var sl = rowCountItem + 1;
+            var dtThreadPositionSize = $('#MissItemList');
+                var tableBodyThreadPositionSize = dtThreadPositionSize.find('tbody');
+                //tableBody.empty();
+
+                tableBodyThreadPositionSize.append('<tr id="tr_' + sl + '">'
+                    + '<td style="display:none;">  <label  style="width: 150px" class="mCateId" name="mCateId" id = "mCateId' + sl.toString() + '"  > ' + mCate + ' </label ></td>'
+                    + '<td style="display:none;">  <label  style="width: 150px" class="sbCateId" name="sbCateId" id = "sbCateId' + sl.toString() + '"  > ' + sbCate + ' </label ></td>'
+                    + '<td style=""><label name="ocQty" class="mcatacls"  id = "ocQty' + sl.toString() + '"  > ' + mCatetext + ' </label ></td>'
+                    + '<td style=""><label name="ShipDate" class="sbCatacls"  id = "sbCatacls' + sl.toString() + '"  > ' + sbCatetext + ' </label ></td>'
+
+                    + '<td style=""> <label   class="colorcls" name="alreadyKnitt" id = "alreadyKnitt' + sl.toString() + '"  > ' + color + ' </label ></td>'
+                    + '<td style="">  <label name="qtycls" class="qtycls" id = "smvKn' + sl.toString() + '"  > ' + appQty + ' </label ></td>'
+                    + '<td style="">  <label name="missRcls" class="missRcls" id = "smvKn' + sl.toString() + '"  > ' + missRemarks + ' </label ></td>'
+                    + '<td style=""><button type="button" class="btn btn-danger btn-sm" onclick="DeleteRow(this)"><i class="fa fa-trash" ></i></button ></td>'
+                    + '</tr>');
+
+            $("#CataOpId").val("").trigger("change");
+            $("#colorId").val("");
+            $("#ApxQty").val("");
+            $("#MissCateRem").val("");
+        }
+        function DeleteRow(btn) {
+            // remove the closest table row
+            $(btn).closest("tr").remove();
+        }
+
+
+        function Save() {
+
+                var extraList = [];
+                var missingList = [];
+            var shadeHistoryList = [];
+                var obj = {
+                    StyleId: parseInt($("#stlCode").val()),
+                    StyleHistory: $("#finalRemarks").val().trim()
+                };
+
+
+                $("#styleListForReq  tbody tr").each(function (index) {
+                    if ($(this).find('.checkBoxCls').prop('checked')) {
+                        extraList.push({
+                            Catagory: $(this).find('.mcatecls').text(),
+                            SubCatagory: $(this).find('.sbcatecls').text(),
+                            Cons: $(this).find('.conscls').text(),
+                            Dimn: $(this).find('.dimcls').text(),
+                            Height: $(this).find('.heightcls').text(),
+                            ItemCount: $(this).find('.countcls').text(),
+                            Itemcolor: $(this).find('.colorcls').text(),
+                            Shade: $(this).find('.shadcls').text(),
+                            Size: $(this).find('.sizecls').text(),
+                            GSM: $(this).find('.gsmcls').text(),
+                            Line: $(this).find('.linecls').text(),
+                            Unit: $(this).find('.unitcls').text(),
+                            BOMQty: $(this).find('.boockqtycls').text(),
+                            WOQty: $(this).find('.wocls').text(),
+                            AvgPrice: $(this).find('.avgpicls').text(),
+                            ExtraQty: $(this).find('.exqtycls').val(),
+                            Remarks: $(this).find('.remarkscls').val()
+                        });
+                    }
+                });
+            
+
+            $("#styleListForReq  tbody tr").each(function (index) {
+               
+                var shadeVal = $(this).find('.shadecls').val();
+
+                if (shadeVal) {
+                    shadeHistoryList.push({
+                        Catagory: $(this).find('.mcatecls').text(),
+                        SubCatagory: $(this).find('.sbcatecls').text(),
+                        Cons: $(this).find('.conscls').text(),
+                        Dimn: $(this).find('.dimcls').text(),
+                        Height: $(this).find('.heightcls').text(),
+                        ItemCount: $(this).find('.countcls').text(),
+                        Itemcolor: $(this).find('.colorcls').text(),
+                        Shade: $(this).find('.shadcls').text(),
+                        Size: $(this).find('.sizecls').text(),
+                        GSM: $(this).find('.gsmcls').text(),
+                        Line: $(this).find('.linecls').text(),
+                        Unit: $(this).find('.unitcls').text(),
+                        BOMQty: $(this).find('.boockqtycls').text(),
+                        WOQty: $(this).find('.wocls').text(),
+                        AvgPrice: $(this).find('.avgpicls').text(),
+                        ShadeName: shadeVal
+                    });
+                }
+            });
+
+                $("#MissItemList  tbody tr").each(function (index) {
+                    missingList.push({
+
+                        Catagory: $(this).find('.mcatacls').text(),
+                        SubCatagory: $(this).find('.sbCatacls').text(),
+                        Color: $(this).find('.colorcls').text(),
+                        AppQty: $(this).find('.qtycls').text(),
+                        Remarks: $(this).find('.missRcls').text(),
+                    });
+                });
+
+                obj.bOMCheckExtraInfos = extraList;
+
+            obj.bOMCheckMissingInfos = missingList;
+            obj.bOMCheckShadeInfos = shadeHistoryList;
+                debugger;
+                $.ajax({
+                    type: "POST",
+                    url: apiHeader + 'api/BOM/SaveBOMHistory',
+                    contentType: "application/json;charset=utf-8",
+                    data: JSON.stringify(obj),
+                    success: function (result) {
+
+                        if (result == true) {
+                            toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                       // window.location.reload();
+                                         window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+                        } else {
+                            toastr.warning('problems finding.');
+
+                            $('#capacityApp').prop("disabled", false);
+                        }
+
+                    },
+
+                    complete: function () {
+                        // window.location.href = '@Url.Action("Index", "Home")';
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+
+        }
+
+        function ExportAllData_HTML() {
+            var wb = { SheetNames: [], Sheets: {} };
+            var ws9 = XLSX.utils.table_to_sheet(document.getElementById('styleListForBOM'), { raw: true });
+            wb.SheetNames.push('BOM Check List'); wb.Sheets["BOM Check List"] = ws9;
+            XLSX.writeFile(wb, "BOMCheckList.xlsx", { cellStyles: true });
+        }
+
+    </script>
+}

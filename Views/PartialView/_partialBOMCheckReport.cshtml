@@ -1,0 +1,60 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+
+<div class="card card-primary" style="height:500px; width:100%">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-4">
+                <h3 class="card-title"><span class="fa fa-list"> All BOM Audit List</span></h3>
+            </div>
+            <div class="col-md-4">
+            </div>
+            <div class="col-md-4">
+                <button class="button btn-info" style="float:right" onclick="ExportAllData_HTML()"> <span class=" fa fa-print"></span></button>
+            </div>
+        </div>
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form>
+        <div class="card-body table-responsive " style="height:400px; width:100%">
+            <div class="col-md-12 table ">
+                <table class="table  table-bordered table-head-fixed text-nowrap table-hover" id="exportTAndAList">
+                    <thead class="fixedHeader-floating">
+                        <tr>
+
+                           
+                            <th>Buyer</th>
+                            <th>Team Name</th>
+                            <th>Merchant</th>
+                            <th>Style</th>
+                            <th>Gauge</th>
+                            <th>Total Qty</th>
+                            <th>Physical Sample</th>
+                            <th>Extra Item</th>
+                            <th>Missing Item</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (DataRow item in Model.Rows)
+                        {
+                        <tr style="background-color:lavenderblush" class="tag">
+                            <td class="stlNo">@item.ItemArray[0]</td>
+                            <td class="mcndesc">@item.ItemArray[1]</td>
+                            <td class="mcndesc">@item.ItemArray[2]</td>
+                            <td class="yrnInHouseDt">@item.ItemArray[3]</td>
+                            <td class="PlanStatus">@item.ItemArray[4]</td>
+                            <td class="planningQty">@item.ItemArray[5]</td>
+                            <td class="gaugeDesc">@item.ItemArray[6]</td>
+                            <td class="remarks">@item.ItemArray[7]</td>
+                            <td class="remarks">@item.ItemArray[8]</td>
+                        </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </form>
+
+</div>

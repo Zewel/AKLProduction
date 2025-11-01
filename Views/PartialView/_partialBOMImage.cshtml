@@ -1,0 +1,31 @@
+﻿@model System.Data.DataSet;
+@using System.Data;
+
+
+<div class="card-body table-responsive ">
+    <div class="col-md-12 table ">
+        <table class="table  table-bordered table-head-fixed text-nowrap table-hover" id="styleListForReq">
+            <thead class="fixedHeader-floating">
+                <tr>
+                    <th>Image</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow item in Model.Tables[0].Rows)
+                {
+                    <tr>
+                        <td>
+                            @{
+                                    <img src="data:image;base64,@System.Convert.ToBase64String((byte[]) item.ItemArray[22])" height="300px" />
+                            }
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    </div>
+</div>
+

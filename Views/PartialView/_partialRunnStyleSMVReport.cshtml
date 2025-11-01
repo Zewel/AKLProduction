@@ -1,0 +1,62 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+
+
+<div class="card-body table-responsive" style="max-height: 70vh; overflow-y: auto;">
+    <div class="col-md-12 col-sm-12 col-lg-12 col-xl-12 table table-info ">
+        <table class="table table-bordered table-head-fixed text-nowrap table-hover" id="styleListForReq">
+            <thead class="fixedHeader-floating">
+                <tr>
+
+                    <th>Style</th>
+                    <th>Buyer</th>
+                    <th>Boocking SMV</th>
+                    <th>Running SMV</th>
+                    <th>Actual SMV</th>
+                    <th>Diff/Run</th>
+                    <th>Diff/Act.</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow item in Model.Rows)
+                {
+                <tr>
+
+                    <td>@item.ItemArray[0]</td>
+                    <td>@item.ItemArray[1]</td>
+                    <td>@item.ItemArray[2]</td>
+                    <td>@item.ItemArray[3]</td>
+
+                    <td>@item.ItemArray[5]</td>
+                    @if (Convert.ToInt32(item.ItemArray[4]) < 0)
+                    {
+
+                        <td style="color:red">@item.ItemArray[4]</td>
+                    }
+                    else
+                    {
+
+                        <td>@item.ItemArray[4]</td>
+                    }
+                    @if (Convert.ToInt32(item.ItemArray[6]) < 0)
+                    {
+
+                        <td style="color:red">@item.ItemArray[6]</td>
+                    }
+                    else
+                    {
+
+                        <td>@item.ItemArray[6]</td>
+                    }
+                    <td>@item.ItemArray[7]</td>
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+    </div>
+</div>
+

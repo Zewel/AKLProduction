@@ -1,0 +1,76 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+<div class="card card-primary">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="card-title"><span class="fa fa-list"> Size Set List</span></h3>
+            </div>
+            <div class="col-md-4">
+                <button class="button btn-info" style="float:right" onclick="ExportAllData_HTML()"> <span class=" fa fa-list"></span>Excel</button>
+            </div>
+        </div>
+
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form>
+        <div class="card-body  table-responsive">
+            <table class="table table-bordered" id="exportStylelList">
+                <thead style="background-color:aliceblue">
+                    <tr>
+
+
+                        <th>Style No</th>
+                        <th>Lot No</th>
+                        <th>Create By</th>
+                        <th>Create Date</th>
+                        <th>Status</th>
+                        <th>action</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (DataRow item in Model.Rows)
+                    {
+
+                    <tr>
+
+                        <td class="lotId" hidden>@item.ItemArray[0]</td>
+                        <td class="stlId" hidden>@item.ItemArray[1]</td>
+                        <td class="createBy" hidden>@item.ItemArray[4]</td>
+                        <td class="createDate" hidden>@item.ItemArray[6]</td>
+                        <td class="isactive" hidden>@item.ItemArray[7]</td>
+                        <td>@item.ItemArray[2]</td>
+                        <td class="lotNo">@item.ItemArray[3]</td>
+                        <td>@item.ItemArray[5]</td>
+                        <td>@item.ItemArray[6]</td>
+                        @if (Convert.ToBoolean(item.ItemArray[7]) == true)
+                        {
+
+
+                            <td>Active</td>
+                        }
+                        else
+                        {
+                            <td>In-Active</td>
+                        }
+
+
+                        <td><input type="button" value="Edit" style="border-radius:30%; border-color:yellow" onclick="EditRow(this)"></td>
+                    </tr>
+
+                    }
+
+
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </form>
+
+</div>
+

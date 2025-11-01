@@ -1,0 +1,73 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+
+<div class="form-group">
+    <label class="control-label" style="background-color:yellow">
+        Product Catagory Type:<span style="color:red;font-weight:bold"> *</span>
+        @if (Model.AsEnumerable().Count() == 1)
+        {
+
+            <span style="color:green;font-weight:bold; border-bottom:1px"> Single Item </span>
+        }
+        else
+        {
+            <span style="color:red;font-weight:bold; display:block"> Set Part</span>
+        }
+    </label>
+    <div class="row" style="padding-left:10px">
+        @{ var i = 1;}
+
+        @if (Model.AsEnumerable().Count() == 1)
+        {
+
+            @foreach (DataRow item in Model.Rows)
+            {
+                var name = "customRadio" + i;
+
+                @*<div class="column" style="width:100px"><label class="form-group" style="color:orange"> <input type="checkbox" class="group1" name="sizecheck" value="@item.ItemArray[0]" /> @item.ItemArray[1] </label> </div>*@
+
+                <div class="form-group">
+                    <div class="custom-control custom-radio">
+                        <input class="custom-control-input" type="radio" id="@name" onclick="RemainingQty(@item.ItemArray[0]); GetAllProductionList();" value="@item.ItemArray[0]" name="customRadio" checked>
+                        <label for="@name" class="custom-control-label">&nbsp; @item.ItemArray[1]&nbsp; </label>
+                    </div>
+                </div>
+                i++;
+            }
+
+
+
+        }
+        else
+        {
+            @foreach (DataRow item in Model.Rows)
+            {
+                var name = "customRadio" + i;
+
+                @*<div class="column" style="width:100px"><label class="form-group" style="color:orange"> <input type="checkbox" class="group1" name="sizecheck" value="@item.ItemArray[0]" /> @item.ItemArray[1] </label> </div>*@
+
+                <div class="form-group">
+                    <div class="custom-control custom-radio">
+                        <input class="custom-control-input" type="radio" id="@name" onclick="RemainingQty(@item.ItemArray[0]); GetAllProductionList();" value="@item.ItemArray[0]" name="customRadio" >
+                        <label for="@name" class="custom-control-label">&nbsp; @item.ItemArray[1]&nbsp; </label>
+                    </div>
+                </div>
+                i++;
+            }
+        }
+    </div>
+</div>
+
+
+
+@section Scripts{
+    <script>
+        $(function () {
+            $('input[type="checkbox"]').on('change', function () {
+                $(this).siblings('input[type="checkbox"]').not(this).prop('checked', false);
+            });
+
+        });
+    </script>
+}

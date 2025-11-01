@@ -1,0 +1,380 @@
+﻿
+<div class="container-fluid">
+
+
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="card-title"><span class="fa fa-list "></span> Linking Line Production</h3>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label float-right">Production Unit:</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control select2" style="width: 100%;" id="FactoryId" onchange="" disabled>
+                        <option value="">--Select Factory--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-12">
+                        @*<div class="row" id="sizeDiv">
+
+                        </div>*@
+
+                        <div class="row">
+
+                            <div class="col-md-3">
+                                <div class="form-group" id="divexIssueDateDate">
+                                    <label for="IssueDate ">Issue Date<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="text" class="form-control" id="IssueDate" onchange="LoadStyle('styleId')" />
+                                </div>
+                                <input type="hidden" id="LineStyleManPowerId" value="0" />
+                                <input type="hidden" id="crbY" value="0" />
+                                <input type="hidden" id="crDate" value="@DateTime.Now" />
+
+                            </div>
+                            <div class="col-md-8" id="ProductItemList">
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3" size="10" style="overflow-y:auto">
+                                <div class="form-group">
+                                    <label>Linking Style</label>
+                                    <select multiple class="form-control" size="12" id="styleId" onclick="LoadPo('PoId')">
+                                        <option>Style Loading....</option>
+
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" size="10" style="overflow-y:auto">
+                                <div class="form-group">
+                                    <label>Linking Po</label>
+                                    <select multiple class="form-control" size="12" id="PoId" onclick="GetAllLinkingPoSizeList()">
+                                        <option>Po Loading.....</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-5" id="LinkingsizeDiv">
+
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div id="demo"></div>
+
+            </form>
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-10">
+
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" onclick="Save()" id="saveButton" class="float-right btn btn-primary">Submit</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="" id="productionListDiv"></div>
+
+    <div class="modal fadeInUp" id="SizeSetModal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header card-header">
+                    <h4 class="modal-title" id="headderId"></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12" id="SizeSetBody">
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+</div>
+
+@section Scripts{
+    <script>
+        $(function () {
+
+            var date = new Date();
+            date.setDate(date.getDate() - 1);
+            var maximumDate = new Date();
+            maximumDate.setDate(date.getDate()+1);
+            $('#IssueDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy',
+                minDate: date,
+                maxDate: maximumDate,
+
+            }).datepicker("setDate", new Date());
+
+
+            LoadFactory("FactoryId");
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+            LoadStyle("styleId");
+            GetAllLinkingProductionList();
+        });
+
+
+
+        function LoadStyle(elementId) {
+
+            var knDate = $("#IssueDate").val();
+            $.ajax({
+                url: apiHeader + 'api/Linking/GetDailyLinkingStyle/' + knDate,
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        //$('#' + elementId + '').append("<option value='0'>--Select Style--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].LineStyleManPowerId).html(result[i].LineName));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+
+
+
+        function LoadPo(elementId) {
+            $("#LinkingsizeDiv").empty();
+            var styleId = $("#styleId").val();
+            $.ajax({
+                url: apiHeader + 'api/Linking/GetDailyLinkingPo/' + styleId,
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        //$('#' + elementId + '').append("<option value='0'>--Select Style--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].PoCode).html(result[i].PoNo));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+
+           function GetAllLinkingPoSizeList() {
+            debugger;
+
+
+
+               var poCode = parseInt($('#PoId').val());
+             var urlpath = '@Url.Action("GetLinkingProductionSizeList", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 data: { poCode: poCode},
+                 dataType: "html",
+                 async: false,
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#LinkingsizeDiv").empty();
+                 },
+                success: function (result) {
+
+                    $("#LinkingsizeDiv").html(result);
+                    //$('#testSpan').hide();
+                    GetStyleSetList();
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+
+
+        function Save() {
+            //if (Validation() == true) {
+                $("#capacityApp").prop("disabled", true);
+                var dataList = [];
+                var obj = {
+                    FactoryId: parseInt($('#FactoryId').val()),
+                    LineStyleManPowerId: parseInt( $('#styleId').val()),
+                    LinkingDate: $('#IssueDate').val(),
+                    GoodsItemId: $('input[name="customRadio"]:checked').val()
+                };
+                $("#PoTable  tbody tr").each(function (index) {
+                    if (parseInt($(this).find('.sizeQty').val()) > 0) {
+                        dataList.push({
+                            PoId: parseInt($(this).find('.poCode').val()),
+                            SizeCode: parseInt($(this).find('.sizeCode').val()),
+                            LinkingQty: parseInt($(this).find('.sizeQty').val()),
+                            StyleId: parseInt($(this).find('.styleCode').val())
+                        });
+                    
+                    }
+                });
+                obj.DailyLinkingProductionDetailsList = dataList;
+
+                $.ajax({
+                    type: "POST",
+                    url: apiHeader + 'api/Linking/SaveLinkingProduction',
+                    contentType: "application/json;charset=utf-8",
+                    data: JSON.stringify(obj),
+                    success: function (result) {
+
+                        if (result == true) {
+                            toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                        window.location.reload();
+                                       //  window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+                        } else {
+                            toastr.warning('problems finding.');
+
+                            $('#capacityApp').prop("disabled", false);
+                        }
+
+                    },
+
+                    complete: function () {
+                        // window.location.href = '@Url.Action("Index", "Home")';
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+            //}
+        }
+
+         function GetAllLinkingProductionList() {
+
+             var urlpath = '@Url.Action("GetAllLinkingList", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 data: {},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#testSpan').show();
+                     $("#productionListDiv").empty();
+                 },
+                success: function (result) {
+
+                    $("#productionListDiv").html(result);
+                    $('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+
+
+        function GetStyleSetList( ) {
+
+            var poCode = parseInt($('#PoId').val());
+             var urlpath = '@Url.Action("GetStyleSetList", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: poCode},
+                 dataType: "html",
+                 beforeSend: function () {
+
+                     $("#ProductItemList").empty();
+
+                 },
+                success: function (result) {
+
+
+                    $("#ProductItemList").html(result);
+
+
+                },
+
+                complete: function () {
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+             });
+
+            }
+
+    </script>
+}

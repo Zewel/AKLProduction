@@ -1,0 +1,290 @@
+﻿<div class="container-fluid">
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="card-title"><span class="fa fa-info"></span> Knnitings SMV</h3>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label float-right">Production Unit:</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control select2" style="width: 100%;" onchange="GetAllProductionList();GetAllRunnSMVList();" id="FactoryId" >
+                        <option value="">--Select Store--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+
+
+                    <div class="col-md-6">
+                        <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+                            <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Knitting's Running SMV:</legend>
+
+                            <div class="row">
+
+
+                                <div class="" id="productionListDiv"></div>
+
+                            </div>
+
+
+                        </fieldset>
+
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="col-md-12">
+
+                            <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+                                <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Knitting's Running SMV Reports:</legend>
+
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Factory:<span style="color:red;font-weight:bold"> *</span></label>
+                                            <select class="form-control select2" style="width: 100%;" id="CompId" onchange="">
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="orderFromDate">From Date</label>
+                                            <input type="text"  class="form-control" id="exFromDate" placeholder="Enter Date">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="orderToDate">To Date</label>
+                                            <input type="text" data-date-format="DD MMMM YYYY" class="form-control" id="exToDate" placeholder="Enter Date">
+
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group" style="margin-top:20px">
+                                            <button type="button" onclick="GetAllRunnSMVList();" id="processButton" class="float-left btn btn-sm btn-primary" style="border-radius:50%"><span class="fa fa-search"></span></button>
+                                            <button type="button" onclick="ExportAllData_HTML();" id="processButton" class="float-right btn btn-sm btn-primary" style="border-radius:50%"><span class="fa fa-print"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </fieldset>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-12" id="StyleRunningSMVReport" >
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+        <div class="card-footer">
+          
+        </div>
+    </div>
+    
+</div>
+@section Scripts{
+    <script>
+        $(function () {
+
+
+            $('#exFromDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+            $('#exToDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+            LoadFactory("FactoryId");
+            LoadFactory("CompId");
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+            //$('#CompId').val(companyId).trigger('change');
+            GetAllProductionList();
+            GetAllRunnSMVList();
+        });
+
+        function GetAllProductionList() {
+
+            var CompanyId = $('#FactoryId').val();
+
+             debugger;
+             var urlpath = '@Url.Action("GetRunnStyleSMV", "PartialView")';
+
+
+            $.ajax({
+                type: "GET",
+                url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                data: { factoryId:CompanyId},
+                 dataType: "html",
+                 beforeSend: function () {
+
+                     $("#productionListDiv").empty();
+                 },
+                 success: function (result) {
+                     debugger;
+                     $("#productionListDiv").html(result);
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+        function GetAllRunnSMVList() {
+
+            var compVal = $('#CompId').val();
+            var CompanyId = ($.trim(compVal) === "" || isNaN(compVal)) ? $('#FactoryId').val() : compVal;
+            var fromDate = $('#exFromDate').val();
+            var toDate = $('#exToDate').val();
+
+             debugger;
+             var urlpath = '@Url.Action("GetRunnStyleSMVReport", "PartialView")';
+
+
+            $.ajax({
+                type: "GET",
+                url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                data: { factoryId: CompanyId, fromDate: fromDate, toDate: toDate},
+                 dataType: "html",
+                 beforeSend: function () {
+
+                     $("#StyleRunningSMVReport").empty();
+                 },
+                 success: function (result) {
+                     debugger;
+                     $("#StyleRunningSMVReport").html(result);
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+        function SaveSMV(element, style, factory) {
+            //if (Validation() == true) {
+
+                //$('#processButton').prop("disabled", true);
+            debugger;
+            var row = $(element).closest("tr");
+            var smv = row.find(".runnSMV").val();
+
+            var actSmv = row.find(".ActSMV").val();
+
+            var rmk = row.find(".Reason").val();
+               var obj = {
+                   StyleId: style,
+                   FactoryId: factory,
+                   RunningKnittSMV: smv,
+                   ActualKnittSMV: actSmv,
+                   Reason: rmk
+                };
+
+                $.ajax({
+                    type: "POST",
+                    url: apiHeader + 'api/KnnitProduction/SaveStyleRunnSMV',
+                    contentType: "application/json;charset=utf-8",
+                    data: JSON.stringify(obj),
+                    success: function (result) {
+
+                        if (result == 1) {
+                            toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                        // window.location.reload();
+                                        //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+
+
+                            GetAllProductionList();
+                            GetAllRunnSMVList();
+
+                        } else if (result == 2) {
+                            toastr.success(
+                                'Update SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                        // window.location.reload();
+                                        //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+                            $('#processButton').prop("disabled", false);
+                            $("#totalLabel").text("");
+                            GetAllOperationListList();
+                        } else if (result == 4) {
+                            toastr.warning('Duplicate Yarn Name.');
+                            $('#processButton').prop("disabled", false);
+                        } else {
+                            toastr.warning('Problems Finding');
+                            $('#processButton').prop("disabled", false);
+                        }
+
+                    },
+
+                    complete: function () {
+                        $('#styleOpId').val(0);
+                        $('#styleId').val("").trigger('change');
+                        $('#operationDll').val("").trigger('change');
+                        $('#CreateBy').val("");
+                        $('#CreateDate').val("");
+                        $("#isActiveCk").prop("disabled", false);
+                        $('#isActiveCk').attr('checked', false);
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+            //}
+        }
+
+        function ExportAllData_HTML() {
+            var wb = { SheetNames: [], Sheets: {} };
+            var ws9 = XLSX.utils.table_to_sheet(document.getElementById('StyleRunningSMVReport'), { raw: true });
+            wb.SheetNames.push('Style Running SMV List'); wb.Sheets["Style Running SMV List"] = ws9;
+            XLSX.writeFile(wb, "StyleRunningSMV.xlsx", { cellStyles: true });
+        }
+    </script>
+}

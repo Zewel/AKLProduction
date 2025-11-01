@@ -1,0 +1,62 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+<div class="card card-primary">
+    <div class="card-header">
+        <div class="col-md-4">
+            <h5><span class="fa fa-list"></span> Linking Production List</h5>
+        </div>
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form>
+        <div class="card-body table-responsive " style="height:300px">
+            <div class="col-md-12 table ">
+                <table class="table  table-bordered table-head-fixed text-nowrap table-hover" id="styleListForReq">
+                    <thead class="fixedHeader-floating">
+
+                        <tr style="background-color: chocolate">
+                            <th style="background-color: chocolate">Action</th>
+                            <th style="background-color: chocolate">Factory</th>
+                            <th style="background-color: chocolate">Date</th>
+                            <th style="background-color: chocolate">StyleNumber</th>
+                            <th style="background-color: chocolate">PONo</th>
+                            <th style="background-color: chocolate">Size</th>
+                            <th style="background-color: chocolate">Linking Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (DataRow item in Model.Rows)
+                        {
+
+                            <tr>
+                                <td> <input type="button" value="Edit" style="border-radius:30%; border-color:yellow" onclick="EditRow(this)"></td>
+                                <td>
+                                    @item.ItemArray[6]
+                                    <input type="hidden" class="linkProMasId" value="@item.ItemArray[0]" />
+                                    <input type="hidden" class="linestyleManId" value="@item.ItemArray[1]" />
+                                    <input type="hidden" class="styleId" value="@item.ItemArray[2]" />
+                                    <input type="hidden" class="linkproDetId" value="@item.ItemArray[3]" />
+                                    <input type="hidden" class="poId" value="@item.ItemArray[4]" />
+                                    <input type="hidden" class="sizeCode" value="@item.ItemArray[5]" />
+                                    <input type="hidden" class="createDate" value="@item.ItemArray[12]" />
+                                    <input type="hidden" class="CreateBy" value="@item.ItemArray[13]" />
+                                </td>
+                                <td>@item.ItemArray[7]</td>
+                                <td>@item.ItemArray[8]</td>
+                                <td>@item.ItemArray[9]</td>
+                                <td>@item.ItemArray[10]</td>
+                                <td>@item.ItemArray[11]</td>
+
+                            </tr>
+
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </form>
+
+</div>

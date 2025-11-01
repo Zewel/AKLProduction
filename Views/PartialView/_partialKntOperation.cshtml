@@ -1,0 +1,79 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+<link href="~/assets/css/GlowText.css" rel="stylesheet" />
+<link href="~/assets/css/CircleBlink.css" rel="stylesheet" />
+<div class="card card-primary">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="card-title"><span class="fa fa-list"> Production Operational Part</span></h3>
+            </div>
+            <div class="col-md-4">
+                <button class="button btn-info" style="float:right" onclick="ExportAllData_HTML()"> <span class=" fa fa-list"></span>Excel</button>
+            </div>
+        </div>
+
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form>
+        <div class="card-body  table-responsive">
+            <table class="table table-bordered" id="StyleKntPart">
+                <thead style="background-color:aliceblue">
+                    <tr>
+
+
+                        <th>Style No</th>
+                        <th>Operation Part</th>
+                        <th>Create By</th>
+                        <th>Create Date</th>
+                        <th>Status</th>
+                        <th>action</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (DataRow item in Model.Rows)
+                    {
+
+                        <tr>
+
+                            <td class="styleOpId" hidden>@item.ItemArray[0]</td>
+                            <td class="stlId" hidden>@item.ItemArray[1]</td>
+                            <td class="knOpId" hidden>@item.ItemArray[3]</td>
+                            <td class="createBy" hidden>@item.ItemArray[5]</td>
+                            <td class="createDate" hidden>@item.ItemArray[7]</td>
+                            <td class="countOn" hidden>@item.ItemArray[8]</td>
+                            <td>@item.ItemArray[2]</td>
+                            <td>@item.ItemArray[4]</td>
+                            <td>@item.ItemArray[6]</td>
+                            <td>@item.ItemArray[7]</td>
+                            @if (Convert.ToInt32(item.ItemArray[8]) == 0)
+                            {
+
+
+                                <td  ></td>
+                            }
+                            else
+                            {
+                                <td class="animateSuccessLong " ><span class="circle color "> </span> &nbsp;&nbsp; Count For Production</td>
+                            }
+
+                            <td><input type="button" value="Edit" style="border-radius:30%; border-color:yellow" onclick="EditRow(this)"></td>
+                            
+                        </tr>
+
+                    }
+
+
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </form>
+
+</div>
+

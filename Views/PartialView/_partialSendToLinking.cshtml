@@ -1,0 +1,22 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+
+
+@foreach (DataRow item in Model.Rows)
+{
+
+<tr class="newtr">
+
+    <td class="knProId" hidden>@item.ItemArray[0]</td>
+    <td class="stlId" hidden>@item.ItemArray[1]</td>
+    <td class="sizId" hidden>@item.ItemArray[7]</td>
+    <td class="stlNo">@item.ItemArray[2]</td>
+    <td class="poId" hidden>@item.ItemArray[3]</td>
+    <td class="">@item.ItemArray[4]</td>
+    <td class="tcCard">@item.ItemArray[5]</td>
+    <td class="knQty">@item.ItemArray[6]</td>
+    <td> <input type="button" class="button  btn-danger SendToLinkDeleteBtn fa fa-trash"  data-toggle="tooltip" data-placement="top" id="SendToLinkDeleteBtn" title="Remove Po" style="border-radius:50%;" onclick="DeleteSendToLinkStyle(this)" value="Delete" /></td>  @*" <span class="fa fa-trash"></span>*@
+</tr>
+
+}
+

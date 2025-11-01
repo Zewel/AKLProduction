@@ -1,0 +1,811 @@
+﻿
+
+
+<style>
+    body {
+        padding: 2rem 0rem;
+    }
+
+    .table-row-selected {
+        background-color: yellowgreen !important;
+    }
+</style>
+<div class="container-fluid">
+
+
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="card-title"><span class="fa fa-info "></span>Linking Line Allocate</h3>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label float-right">Production Unit:</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control select2" style="width: 100%;" id="FactoryId" onchange="" disabled>
+                        <option value="">--Select Factory--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row" id="sizeDiv">
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-3">
+                                <div class="form-group" id="divexIssueDateDate">
+                                    <label for="IssueDate ">Issue Date<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="text" class="form-control" id="IssueDate" disabled />
+                                </div>
+                                <input type="hidden" id="LineStyleManPowerId" value="0" />
+                                <input type="hidden" id="crbY" value="0" />
+                                <input type="hidden" id="crDate" value="@DateTime.Now" />
+
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label">StyleList:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <select class="form-control select2" style="width: 100%;" id="styleId" onchange="LoadPreviousStyleSMV()">
+                                    </select>
+                                </div>
+
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Working Hours:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="wrokingHour" />
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+
+
+
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Linking SMV:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="linksmv" />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Trimming SMV:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="trimsmv" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Mending SMV:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="mensmv" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Bartack SMV:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="barsmv" value="0" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Overlock SMV:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="ovesmv" value="0" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Other SMV:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="othsmv" value="0" />
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Man/Linking:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="linkman" />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Man/Trimming:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="trimman" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Man/Mending:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="menman" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Man/Bartack:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="barman" value="0" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Man/Overlock:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="oveman" value="0" />
+
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label">Man/Other:<span style="color:red;font-weight:bold"> *</span></label>
+                                    <input type="number" class="form-control" id="othman" value="0" />
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div id="demo"></div>
+
+            </form>
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-10">
+
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" onclick="Save()" id="saveButton" class="float-right btn btn-primary">Submit</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="" id="productionListDiv"></div>
+
+    <div class="modal fadeInUp" id="SizeSetModal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header card-header">
+                    <h4 class="modal-title" id="headderId"></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12" id="SizeSetBody">
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+</div>
+
+@section Scripts{
+    <script>
+        $(function () {
+
+
+            $('#IssueDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            GetAllLinkingLineList();
+
+            LoadFactory("FactoryId");
+
+            LoadStyle("styleId");
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+            GetAllProductionList();
+
+        });
+
+
+        $('input[type="checkbox"]').on('change', function () {
+            $(this).siblings('input[type="checkbox"]').not(this).prop('checked', false);
+        });
+
+
+        function LoadStyle(elementId) {
+
+            var knDate = $("#IssueDate").val();
+            $.ajax({
+                url: apiHeader + 'api/Linking/GetLinkingStyleList/',
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        $('#' + elementId + '').append("<option value='0'>--Select Style--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].stylecode).html(result[i].StyleNumber));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+
+
+        function LoadPreviousStyleSMV() {
+
+            var styleId = $("#styleId").val();
+            $.ajax({
+                url: apiHeader + 'api/Linking/PreviousStyleLinkingSMV/' + styleId,
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+
+                    if (result.length > 0) {
+
+                        $('#linksmv').val(result[0].LinkingSMV);
+                        $('#trimsmv').val(result[0].TirmmingSMV);
+                        $('#mensmv').val(result[0].MendingSMV);
+                        $('#barsmv').val(result[0].BartackSMV);
+                        $('#ovesmv').val(result[0].OverLockSMV);
+                        $('#othsmv').val(result[0].OtherSMV);
+
+                        $('#' + elementId + '').empty();
+                        $('#' + elementId + '').append("<option value='0'>--Select Style--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].stylecode).html(result[i].StyleNumber));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+
+        function Validation() {
+            if ($('#styleId').val() == 0 || $('#styleId').val() == "") {
+                toastr.warning('Please give The style.');
+                return false;
+            }
+            if ($('#wrokingHour').val() == 0 || $('#wrokingHour').val() == "") {
+                toastr.warning('Please give the Working Hour.');
+                return false;
+            }
+            if ($('#linksmv').val() == 0 || $('#linksmv').val() == "") {
+                toastr.warning('Please give the Linking SMV.');
+                return false;
+            }
+
+            if ($('#trimsmv').val() == 0 || $('#trimsmv').val() == "") {
+                toastr.warning('Please give the Trimming SMV.');
+                return false;
+            }
+            if ($('#mensmv').val() == 0 || $('#mensmv').val() == "") {
+                toastr.warning('Please give the Mending SMV.');
+                return false;
+            }
+            if (isNaN(parseInt($('#barsmv').val() ))) {
+                toastr.warning('Please give the BarTag SMV.');
+                return false;
+            }
+            debugger;
+            var lt = parseInt($('#lotNo').val());
+            if (isNaN(parseInt($('#ovesmv').val()))) {
+                toastr.warning('Please give the Overlock SMV');
+                return false;
+            }
+            if ( isNaN(parseInt($('#othsmv').val()))) {
+                toastr.warning('Please give the other SMV');
+                return false;
+            }
+            if ($('input[type=radio][name=customRadio]:checked').length == 0) {
+                toastr.warning('Please give the Line .');
+                return false;
+            }
+            if ($('#linkman').val() == 0 || $('#linkman').val() == "") {
+                toastr.warning('Please give The Linking Manpower.');
+                return false;
+            }
+            if ($('#trimman').val() == 0 || $('#trimman').val() == "") {
+                toastr.warning('Please give the Trimming Manpower.');
+                return false;
+            }
+            if ($('#menman').val() == 0 || $('#menman').val() == "") {
+                toastr.warning('Please give the Mending Manpower.');
+                return false;
+            }
+
+            if (isNaN(parseInt($('#barman').val()))) {
+                toastr.warning('Please give the BarTag Manpower.');
+                return false;
+            }
+            if (isNaN(parseInt($('#oveman').val()))) {
+                toastr.warning('Please give the Overlock Manpower.');
+                return false;
+            }
+            if (isNaN(parseInt($('#othman').val()))) {
+                toastr.warning('Please give the other Manpower');
+                return false;
+            }
+
+            return true;
+        }
+
+        function Save() {
+            if (Validation() == true) {
+
+                var obj = {
+                    LineStyleManPowerId: $('#LineStyleManPowerId').val(),
+                    LinkingLineId: $('input[name="customRadio"]:checked').val(),
+                    FactoryId: $('#FactoryId').val(),
+                    LinkingDate: $('#IssueDate').val(),
+                    StyleId: $('#styleId').val(),
+                    WorkingHour: $('#wrokingHour').val(),
+                    LinkingSMV: $('#linksmv').val(),
+                    TirmmingSMV: $('#trimsmv').val(),
+                    MendingSMV: $('#mensmv').val(),
+                    BartackSMV: $('#barsmv').val(),
+                    OverLockSMV: $('#ovesmv').val(),
+                    OtherSMV: $('#othsmv').val(),
+                    LinkingMan: $('#linkman').val(),
+                    TrimmingMan: $('#trimman').val(),
+                    MendingMan: $('#menman').val(),
+                    BartackMan: $('#barman').val(),
+                    OverlockMan: $('#oveman').val(),
+                    OtherMan: $('#othman').val(),
+                    CreateBy: $('#crbY').val(),
+                    CreateDate: $('#crDate').val()
+
+
+                };
+
+                debugger;
+                $.ajax({
+                    type: "POST",
+                    url: apiHeader + 'api/Linking/SaveLinkingLineAllocate',
+                    contentType: "application/json;charset=utf-8",
+                    data: JSON.stringify(obj),
+                    success: function (result) {
+
+                        if (result != 0) {
+                            toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+
+                                    }
+                                }
+                            );
+
+
+
+                            GetAllProductionList();
+                        } else if (result == 2) {
+                            toastr.success(
+                                'Update SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                        // window.location.reload();
+                                        //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+                            GetAllProductionList();
+                        } else if (result == 3) {
+                            toastr.warning('problems finding.');
+                            window.location.reload();
+                        } else {
+                            window.location.reload();
+                        }
+
+                    },
+
+                    complete: function () {
+
+
+                        $('input:radio[name="customRadio"]').attr('checked', false);
+                        $('#LineStyleManPowerId').val(0);
+
+                        $('#styleId').val(0).trigger('change');;
+                        $('#linksmv').val("");
+                        $('#trimsmv').val("");
+                        $('#mensmv').val("");
+                        $('#barsmv').val("");
+                        $('#ovesmv').val("");
+                        $('#othsmv').val("");
+                        $('#linkman').val("");
+                        $('#trimman').val("");
+                        $('#menman').val("");
+                        $('#barman').val("");
+                        $('#oveman').val("");
+                        $('#othman').val("");
+                        $('#crbY').val(0);
+                        GetAllLinkingLineList();
+                    },
+                    error: function (errormessage) {
+                        toastr.error("Data Not Save");
+                    }
+                });
+
+            }
+        }
+
+        function GetAllProductionList() {
+
+            var poCode = parseInt($('#poId').val());
+             var companyId = parseInt($('#SessionCompany').val());
+            var knittPart = isNaN(parseInt($('#knttPart').val())) ? 6: parseInt($('#knttPart').val());
+             var urlpath = '@Url.Action("GetDailyLinkingLinkeAllocate", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 data: { factoryId: companyId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#StyleListView").empty();
+                 },
+                success: function (result) {
+
+                    $("#productionListDiv").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+        var radioChange = 0;
+        function EditRow(element) {
+            debugger;
+            var stlCode = parseInt($(element).closest("tr").find('.StyleId').val());
+            var linkLineId = parseInt($(element).closest("tr").find('.linkLineId').val());
+            var stlManIdPk = parseInt($(element).closest("tr").find('.stlLineManId').val());
+            var manOther = parseInt($(element).closest("tr").find('.manOther').text());
+            var manOver = $(element).closest("tr").find('.manOver').text();
+            var manBar = parseInt($(element).closest("tr").find('.manBar').text());
+            var manMen = parseInt($(element).closest("tr").find('.manMen').text());
+            var manTrim = parseInt($(element).closest("tr").find('.manTrim').text());
+            var manLink = parseInt($(element).closest("tr").find('.manLink').text());
+            var smvOther = parseInt($(element).closest("tr").find('.smvOther').text());
+            var smvOver = parseInt($(element).closest("tr").find('.smvOver').text());
+            var smvBar = parseInt($(element).closest("tr").find('.smvbar').text());
+            var smvMen = parseInt($(element).closest("tr").find('.smvmen').text());
+            var smvTrim = $(element).closest("tr").find('.smvTrim').text();
+            var smvLink = $(element).closest("tr").find('.smvLink').text();
+            var crtBy = $(element).closest("tr").find('.crtBy').val();
+            var CrtDate = $(element).closest("tr").find('.crtDate').val();
+            var workHour = parseInt($(element).closest("tr").find('.workHour').text());
+            var linkDate =$(element).closest("tr").find('.linkDate').text();
+            $('#LineStyleManPowerId').val(stlManIdPk);
+            $('input[name="customRadio"]:checked').val(linkLineId),
+
+                $('#IssueDate').val(linkDate);
+            $('#styleId').val(stlCode).trigger('change');
+            $('#wrokingHour').val(workHour);
+            $('#linksmv').val(smvLink);
+            $('#trimsmv').val(smvTrim);
+            $('#mensmv').val(smvMen);
+            $('#barsmv').val(smvBar);
+            $('#ovesmv').val(smvOver);
+            $('#othsmv').val(smvOther);
+            $('#linkman').val(manLink);
+            $('#trimman').val(manTrim);
+            $('#menman').val(manMen);
+            $('#barman').val(manBar);
+            $('#oveman').val(manOver);
+            $('#othman').val(manOther);
+            $('#crbY').val(crtBy);
+            $('#crDate').val(CrtDate);
+            $("input[name=customRadio][value=" + linkLineId + "]").attr('checked', 'checked');
+
+
+        }
+
+
+
+        function GetAllLinkingLineList() {
+            debugger;
+
+
+
+            var factoryId = parseInt($('#SessionCompany').val());
+             var urlpath = '@Url.Action("GetLinkingLineList", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 data: { factoryId: factoryId},
+                 dataType: "html",
+                 async: false,
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#sizeDiv").empty();
+                 },
+                success: function (result) {
+
+                    $("#sizeDiv").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+
+
+
+
+        function ValidationQty() {
+            var issueQty = parseInt($('#issueQty').val());
+            var remQty = parseInt($("#remQty").val());
+
+            if (remQty < issueQty) {
+                toastr.warning('Quantity OverLoad...');
+                $('#issueQty').val(remQty);
+            }
+        }
+
+
+        function SizeSetSummary() {
+
+            debugger;
+            var companyId = parseInt($('#SessionCompany').val());
+
+            var slotDetailsId = isNaN(parseInt($('#poId').val())) ? 0 : parseInt($('#poId').val());
+            var knttPartId = isNaN(parseInt($('#knttPart').val())) ? 0 : parseInt($('#knttPart').val());
+
+            if (slotDetailsId == 0 || slotDetailsId == null || slotDetailsId == "") {
+                toastr.warning("Please Select Po");
+                return false;
+            } if (knttPartId == 0 || knttPartId == null || knttPartId == "") {
+                toastr.warning("Please Select Knittings Part");
+                return false;
+            }
+            else {
+                 var urlpath = '@Url.Action("GetSizeSetproduction", "PartialView")';
+            $.ajax({
+                url: urlpath,
+                type: "Get",
+                dataType: 'html',
+                async: false,
+                data: { factoryId: companyId, slotDetailsId: slotDetailsId, knttPart: knttPartId },
+                success: function (result) {
+
+                    $('#SizeSetModal').modal({ backdrop: 'static', keyboard: false });
+                    $('#SizeSetBody').html(result);
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+            }
+
+        }
+
+
+        function LotSummary() {
+
+            debugger;
+            var companyId = parseInt($('#SessionCompany').val());
+
+            var slotDetailsId = isNaN(parseInt($('#poId').val())) ? 0 : parseInt($('#poId').val());
+            var knttPartId = isNaN(parseInt($('#knttPart').val())) ? 0 : parseInt($('#knttPart').val());
+            var lotId = isNaN(parseInt($('#lotNo').val())) ? 0 : parseInt($('#lotNo').val());
+
+            if (slotDetailsId == 0 || slotDetailsId == null || slotDetailsId == "") {
+                toastr.warning("Please Select Po");
+                return false;
+            } if (knttPartId == 0 || knttPartId == null || knttPartId == "") {
+                toastr.warning("Please Select Knittings Part");
+                return false;
+            }
+            else {
+                 var urlpath = '@Url.Action("GetLotWiseProduction", "PartialView")';
+            $.ajax({
+                url: urlpath,
+                type: "Get",
+                dataType: 'html',
+                async: false,
+                data: { factoryId: companyId, slotDetailsId: slotDetailsId, knttPart: knttPartId, lotNo: lotId},
+                success: function (result) {
+
+                    $('#SizeSetModal').modal({ backdrop: 'static', keyboard: false });
+                    $('#SizeSetBody').html(result);
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+            }
+
+        }
+
+
+
+        function LoadKnttPart(elementId) {
+            $("#knttPart").empty();
+            debugger;
+            var planningSlDId = $("#poId").val();
+            var factoryId = $("#FactoryId").val();
+            if (planningSlDId == "") {
+                //$('#poId').val("");
+              //  $('#poId').empty();
+            } else {
+                $.ajax({
+                    url: apiHeader + 'api/KnnitProduction/GetAllStylePFKn/' + planningSlDId + '/' + factoryId,
+                    type: "GET",
+                    dataType: "json",
+                    async: false,
+                    success: function (result) {
+
+                        if (result.length > 0) {
+                            $('#' + elementId + '').empty();
+                            $('#' + elementId + '').append("<option value=''>--Select Knitt Part--</option>");
+                            for (var i = 0; i < result.length; i++) {
+
+                                $('#' + elementId + '').append($("<option></option>").val(result[i].KntOperationId).html(result[i].KntOperationName));
+                            }
+                        }
+
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+            }
+        }
+
+        function ProductionCount() {
+            var planningSlDId = $("#poId").val();
+            var factoryId = $("#FactoryId").val();
+            var knOpId = $("#knttPart").val();
+            if (planningSlDId == "") {
+                //$('#poId').val("");
+              //  $('#poId').empty();
+            } else {
+                $.ajax({
+                    url: apiHeader + 'api/KnnitProduction/GetStylePFKnCount/' + planningSlDId + '/' + factoryId + '/' + knOpId,
+                    type: "GET",
+                    dataType: "json",
+                    async: false,
+                    success: function (result) {
+                        debugger;
+                        if (result[0].CountOn == true) {
+
+                            $("#ProCount").val(1);
+                        } else {
+
+                            $("#ProCount").val(0);
+                        }
+
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+            }
+        }
+        function IssueCardCount() {
+
+            var machineid = $("#machineNo").val();
+
+                $.ajax({
+                    url: apiHeader + 'api/KnnitProduction/GetMachineIssueCardCount/' + machineid,
+                    type: "GET",
+                    dataType: "json",
+                    async: false,
+                    success: function (result) {
+                        debugger;
+                        if (result[0].EnableIssueCard == 0) {
+
+                            $('#saveButton').prop("disabled", true);
+                            toastr.error("More than " + result[0].TotalProductionQty + " Pcs Issue Card Pending from Operator.");
+                        } else {
+
+
+                            $('#saveButton').prop("disabled", false);
+                        }
+
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+        }
+        function MachineListFPo() {
+            debugger;
+            var planningSlotDId = $("#poId").val();
+
+                $.ajax({
+                    url: apiHeader + 'api/KnnitProduction/GetPoWiseRunningMachine/' + planningSlotDId,
+                    type: "GET",
+                    dataType: "json",
+                    async: false,
+                    success: function (result) {
+                        debugger;
+                        $("#machinelistLabel").text('');
+                        $("#machinelistLabel").text(' Machine List: ' + result[0].MachineList);
+
+
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+        }
+    </script>
+}

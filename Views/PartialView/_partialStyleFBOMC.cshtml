@@ -1,0 +1,140 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<div class="card-body">
+    <!-- 🔍 Search bar -->
+    <div class="mb-2">
+        <input type="text" id="tableSearch" class="form-control" placeholder="Search in table..." />
+    </div>
+
+    <!-- Table container with scroll -->
+    <div class="table-responsive" style="max-height:500px; overflow:auto;">
+        <table class="table table-bordered table-hover" id="styleListForBOM">
+            <thead>
+                <tr>
+                    <th style="width:20%;">Buyer</th>
+                    <th style="width:25%;">Style No.</th>
+                    <th style="width:20%;">Pln. Date</th>
+                    <th style="width:20%;">F/PO/Del. Date</th>
+                    <th style="width:15%;">Act.</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow item in Model.Rows)
+                {
+    <tr>
+        <td>@item.ItemArray[2]</td>
+        <td>@item.ItemArray[3]</td>
+        <td>@Convert.ToDateTime(item.ItemArray[4]).ToString("dd MMM yyyy")</td>
+        <td>@Convert.ToDateTime(item.ItemArray[5]).ToString("dd MMM yyyy")</td>
+        <td>
+            <button class="btn btn-success btn-sm rounded-circle"
+                    data-toggle="tooltip" data-placement="top"
+                    title="Search Style"
+                    onclick="StyleGRNList(@item.ItemArray[1]); return false">
+                <span class="fa fa-search"></span>
+            </button>
+        </td>
+    </tr>}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    /* Sticky header */
+    #styleListForBOM thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #fff;
+        cursor: pointer;
+    }
+
+    /* Text wrapping */
+    #styleListForBOM th,
+    #styleListForBOM td {
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        text-align: center;
+        vertical-align: middle;
+        padding: 2px;
+        font-size: 0.55rem;
+    }
+
+    /* Sort indicators */
+    #styleListForBOM thead th.sort-asc::after {
+        content: " ▲";
+        font-size: 0.7rem;
+    }
+
+    #styleListForBOM thead th.sort-desc::after {
+        content: " ▼";
+        font-size: 0.7rem;
+    }
+
+    /* Responsive font */
+    @@media (max-width: 768px) {
+        #styleListForBOM {
+            font-size: 0.75rem;
+        }
+    }
+</style>
+
+<script>
+    // 🔍 Table Search
+    document.getElementById("tableSearch").addEventListener("keyup", function () {
+        var value = this.value.toLowerCase();
+        var rows = document.querySelectorAll("#styleListForBOM tbody tr");
+
+        rows.forEach(function (row) {
+            var text = row.textContent.toLowerCase();
+            row.style.display = text.indexOf(value) > -1 ? "" : "none";
+        });
+    });
+
+    // ⬆️⬇️ Table Sorting (text, number, date)
+    document.querySelectorAll("#styleListForBOM thead th").forEach((th, colIndex) => {
+        th.addEventListener("click", function () {
+            if (colIndex === 4) return; // skip Action column
+
+            let table = th.closest("table");
+            let tbody = table.querySelector("tbody");
+            let rows = Array.from(tbody.querySelectorAll("tr"));
+
+            let isAsc = !th.classList.contains("sort-asc");
+
+            // Reset sort icons
+            table.querySelectorAll("thead th").forEach(th => th.classList.remove("sort-asc", "sort-desc"));
+
+            // Add class for current sort
+            th.classList.add(isAsc ? "sort-asc" : "sort-desc");
+
+            rows.sort((a, b) => {
+                let aText = a.children[colIndex].innerText.trim();
+                let bText = b.children[colIndex].innerText.trim();
+
+                // Try date parsing
+                let aDate = new Date(aText);
+                let bDate = new Date(bText);
+                if (!isNaN(aDate) && !isNaN(bDate)) {
+                    return isAsc ? aDate - bDate : bDate - aDate;
+                }
+
+                // Try numeric parsing
+                let aNum = parseFloat(aText.replace(/[^0-9.-]/g, ""));
+                let bNum = parseFloat(bText.replace(/[^0-9.-]/g, ""));
+                if (!isNaN(aNum) && !isNaN(bNum)) {
+                    return isAsc ? aNum - bNum : bNum - aNum;
+                }
+
+                // Fallback to string
+                return isAsc ? aText.localeCompare(bText) : bText.localeCompare(aText);
+            });
+
+            // Append sorted rows
+            rows.forEach(row => tbody.appendChild(row));
+        });
+    });
+</script>

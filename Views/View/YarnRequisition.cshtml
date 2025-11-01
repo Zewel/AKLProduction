@@ -1,0 +1,427 @@
+﻿
+<style>
+    .legend-title {
+        font-size: 0.9rem;
+        padding: 3px 8px;
+        color: #fff;
+        background-color: mediumpurple;
+        border-radius: 4px;
+    }
+
+    label {
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .form-control-sm, .select2 {
+        font-size: 0.85rem;
+    }
+</style>
+<div class="container-fluid">
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <h3 class="card-title"><span class="fa fa-search"></span> Yarn Requisition Form</h3>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+
+
+                    <div class="col-md-5">
+                        <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+                            <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Store Info:</legend>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Yarn Store:</label>
+                                        <select class="form-control select2" style="width: 100%;" id="FactoryId" onchange="" disabled>
+                                            <option value="">--Select Store--</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="orderToDate">Requisition Date:</label>
+                                        <input type="date" data-date-format="DD MMMM YYYY" class="form-control" id="orderToDate" placeholder="Enter Date">
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="orderToDate">Date of Use:</label>
+                                        <input type="date" data-date-format="DD MMMM YYYY" class="form-control" id="orderReqDate" placeholder="Enter Date">
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Reason of Requisition:</label>
+                                        <select class="form-control select2" style="width: 100%;" id="Reason" onchange="">
+                                            <option value="">--Select Reason--</option>
+                                            <option value="Sample Development">Sample Development</option>
+                                            <option value="Size Set">Size Set</option>
+                                            <option value="Bulk Test">Bulk Test</option>
+                                            <option value="Bulk Production">Bulk Production</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Production Unit:</label>
+                                        <select class="form-control select2" style="width: 100%;" id="ProUnit" onchange="">
+                                            <option value="">--Select Factory--</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Approval Person:</label>
+                                        <select class="form-control select2" style="width: 100%;" id="AppPerson" onchange="">
+                                            <option value="">--Select HOD--</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Buyer:</label>
+                                        <select class="form-control select2" style="width: 100%;" id="buyer" onchange="GetStyleForReq()">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Remarks</label>
+                                        <textarea class="form-control" id="remarks" rows="1" placeholder="Enter ..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </fieldset>
+                        <div class="row col-md-12">
+
+                            <fieldset class="col-md-12 border p-2" style="background-color:mintcream; margin-top:10px" id="orderDiv">
+                                <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Style Info:</legend>
+                                <div class="row" id="styleInfo">
+
+                                </div>
+                                <div class="col-md-12 col-xs-12 text-center" id="testSpan" style="display: none">
+
+                                    <span>
+                                        Please wait Data is loading -
+                                        <img src="~/assets/img/dataTableLoader.gif" />
+
+                                    </span>
+
+                                </div>
+                            </fieldset>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-7">
+
+                        <fieldset class="border p-2" style="background-color:mintcream; margin-top:10px" id="orderDiv">
+                            <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">GRN Stock Info:</legend>
+                            <div class="row" id="stockList">
+                                <div class="col-md-12">
+                                    <div class="card card-primary card-tabs">
+                                        <div class="card-header p-0 pt-1">
+                                            <ul class="nav nav-tabs" id="custom-tabs-two-tab" role="tablist">
+                                                <li class="pt-2 px-3"><h3 class="card-title">Style GRN Requisition</h3></li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link active" id="custom-tabs-two-home-tab" data-toggle="pill" href="#custom-tabs-two-home" role="tab" aria-controls="custom-tabs-two-home" aria-selected="true">GRN</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-profile-tab" data-toggle="pill" href="#custom-tabs-two-profile" role="tab" aria-controls="custom-tabs-two-profile" aria-selected="false">BOM</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-messages-tab" data-toggle="pill" href="#custom-tabs-two-messages" role="tab" aria-controls="custom-tabs-two-messages" aria-selected="false">Consumption</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="custom-tabs-two-settings-tab" data-toggle="pill" href="#custom-tabs-two-settings" role="tab" aria-controls="custom-tabs-two-settings" aria-selected="false"><label id="StyleName"></label></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="tab-content" id="custom-tabs-two-tabContent">
+                                                <div class="tab-pane fade show active" id="custom-tabs-two-home" role="tabpanel" aria-labelledby="custom-tabs-two-home-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-profile" role="tabpanel" aria-labelledby="custom-tabs-two-profile-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-messages" role="tabpanel" aria-labelledby="custom-tabs-two-messages-tab">
+
+                                                </div>
+                                                <div class="tab-pane fade" id="custom-tabs-two-settings" role="tabpanel" aria-labelledby="custom-tabs-two-settings-tab">
+                                                    Pellentesque vestibulum commodo nibh nec blandit. Maecenas neque magna, iaculis tempus turpis ac, ornare sodales tellus. Mauris eget blandit dolor. Quisque tincidunt venenatis vulputate. Morbi euismod molestie tristique. Vestibulum consectetur dolor a vestibulum pharetra. Donec interdum placerat urna nec pharetra. Etiam eget dapibus orci, eget aliquet urna. Nunc at consequat diam. Nunc et felis ut nisl commodo dignissim. In hac habitasse platea dictumst. Praesent imperdiet accumsan ex sit amet facilisis.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-xs-12 text-center" id="GrnSpan" style="display: none">
+
+                                <span>
+                                    Please wait Data is loading -
+                                    <img src="~/assets/img/dataTableLoader.gif" />
+
+                                </span>
+
+                            </div>
+                        </fieldset>
+
+                    </div>
+                </div>
+                <div id="demo"></div>
+               @* <div id="demo-timegrid"></div>*@
+            </form>
+        </div>
+        <div class="card-footer">
+            <button type="submit" onclick="GetAllStyle()" id="processButton" class="float-right btn btn-primary">Submit</button>
+        </div>
+    </div>
+
+
+
+</div>
+
+@section Scripts{
+    <script>
+        //mobiscroll.setOptions({
+        //    theme: 'ios',
+        //    themeVariant: 'light'
+        //});
+        $(function () {
+
+           /////Date & Time Grid Code
+           
+                //$('#demo').mobiscroll().datepicker({
+                //    controls: ['calendar', 'time'],
+                //    display: 'inline'
+                //});
+
+                //$('#demo-timegrid').mobiscroll().datepicker({
+                //    controls: ['calendar', 'timegrid'],
+                //    display: 'inline'
+                //});
+            /////////////////////
+
+
+            LoadFactory("FactoryId");
+            LoadFactory("ProUnit");
+            LoadMarchantHead("AppPerson");
+            LoadBuyer("buyer");
+            $('#FactoryId').val(7).trigger('change');
+
+            //$('#orderDiv').hide();
+            $('#deliveryDiv').hide();
+            $('#bologna-list a').on('click', function (e) {
+                e.preventDefault()
+                $(this).tab('show')
+            })
+            var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
+            triggerTabList.forEach(function (triggerEl) {
+                var tabTrigger = new bootstrap.Tab(triggerEl)
+
+                triggerEl.addEventListener('click', function (event) {
+                    event.preventDefault()
+                    tabTrigger.show()
+                })
+            })
+
+            $("#styleNo").autocomplete({
+
+                source: function (request, response) {
+                    $.ajax({
+                        url: apiHeader + "api/Common/GetStlNo/" + request.term,
+                        dataType: "json",
+                        success: function (data) {
+                            var stl = [];
+                            $.each(data, function (i, item) {
+                                stl.push(item.StlDesc);
+                            });
+                            response(stl);
+
+                        }
+                    });
+                },
+                minLength: 3,
+                //select: function (event, ui) {
+                //    log(ui.item ?
+                //        "Selected: " + ui.item.label :
+                //        "Nothing selected, input was " + this.value);
+                //},
+                //open: function () {
+                //    $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+                //},
+                //close: function () {
+                //    $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+                //}
+            });
+
+            
+        });
+
+        function GetStyleForReq() {
+
+            var Company = $('#ProUnit').val();
+            var Buyer = $('#buyer').val();
+            var OrderReqDate = $('#orderReqDate').val();
+
+            debugger;
+             var urlpath = '@Url.Action("StyleListForReq", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { companyId: Company, reqDate: OrderReqDate, buyerId:Buyer},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#testSpan').show();
+                     $("#styleInfo").empty();
+
+                 },
+                success: function (result) {
+
+                    $("#styleInfo").html(result);
+                    $('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+        function StyleGRNList(styleId)
+        {
+            
+
+            debugger;
+             var urlpath = '@Url.Action("GetGRNStock", "PartialView")';
+             var urlpath1 = '@Url.Action("GetBOMList", "PartialView")';
+             var urlpath2 = '@Url.Action("GetConsumptionList", "PartialView")';
+
+
+             $.ajax({
+                type: "GET",
+                 url: urlpath,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-home").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-home").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+             $.ajax({
+                type: "GET",
+                 url: urlpath1,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-profile").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-profile").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+             $.ajax({
+                type: "GET",
+                 url: urlpath2,
+                contentType: "application/json;charset=utf-8",
+                 data: { styleId: styleId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     $('#GrnSpan').show();
+                     $("#custom-tabs-two-messages").empty();
+                 },
+                success: function (result) {
+
+                    $("#custom-tabs-two-messages").html(result);
+                    $('#GrnSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+        function RadioInput() {
+            debugger;
+            var inputValue = parseInt($('input[name="r1"]:checked').val());
+            if (inputValue == 1) {
+                $('#orderDiv').show();
+                $('#deliveryDiv').hide();
+                $('#deliveryFromDate').val("");
+                $('#deliveryToDate').val("");
+            } else {
+                $('#orderFromDate').val("");
+                $('#orderToDate').val("");
+                $('#orderDiv').hide();
+                $('#deliveryDiv').show();
+            }
+        }
+        function ExportAllData_HTML() {
+            var wb = { SheetNames: [], Sheets: {} };
+            var ws9 = XLSX.utils.table_to_sheet(document.getElementById('exportStylelList'), { raw: true });
+            wb.SheetNames.push('Temp Table'); wb.Sheets["Temp Table"] = ws9;
+            XLSX.writeFile(wb, "myTemp.xlsx", { cellStyles: true });
+        }
+
+    </script>
+}

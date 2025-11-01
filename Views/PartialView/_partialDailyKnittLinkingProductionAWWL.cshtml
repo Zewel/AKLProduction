@@ -1,0 +1,66 @@
+﻿
+@model System.Data.DataTable;
+@using System.Data;
+<div class="card card-primary">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="card-title"><span class="fa fa-list">Daily Linking To Mending Production List</span></h3>
+            </div>
+            <div class="col-md-4">
+                <button type="button" class="btn btn-info btn-xs float-right" onclick="PrintPDF()" style="border-radius: 50%; background-color: forestgreen;"><span class="fa fa-file-pdf"></span></button>
+            </div>
+        </div>
+
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form>
+        <div class="card-body  table-responsive">
+            <table class="table table-bordered" id="exportStylelList">
+                <thead style="background-color:aliceblue">
+                    <tr>
+                        <th>ProductionDate</th>
+                        <th>Buyer</th>
+                        <th>Style</th>
+                        <th>Po</th>
+                        <th>Size</th>
+                        <th>PoQty</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (DataRow item in Model.Rows)
+                    {
+
+                        <tr>
+
+                            <td>@Convert.ToDateTime(item.ItemArray[0]).ToString("dd MMM yyyy")</td>
+                            <td>@item.ItemArray[1]</td>
+                            <td>@item.ItemArray[2]</td>
+                            <td>@item.ItemArray[3]</td>
+                            <td>@item.ItemArray[4]</td>
+
+                            <td>@item.ItemArray[5]</td>
+                        </tr>
+
+                    }
+
+
+
+
+                </tbody>
+                <tfoot>
+                    <tr style="background-color:antiquewhite">
+                        <td colspan="5">Total:</td>
+                        <td>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[5]))</td>
+                    </tr>
+
+                </tfoot>
+            </table>
+
+        </div>
+    </form>
+
+</div>
+

@@ -1,0 +1,41 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+
+<table class="table table-bordered table-striped table-hovertable-head-fixed" id="PoTable">
+    <thead>
+        <tr style="background-color:antiquewhite">
+            <th>Size Name</th>
+            <th>Size Qty</th>
+            <th>Privious Linking Qty</th>
+            <th>Today Linking Qty</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (DataRow item in Model.Rows)
+        {
+            <tr>
+                <td>
+                    @item.ItemArray[3]
+                    <input type="hidden" class="styleCode" value="@item.ItemArray[0]" />
+                    <input type="hidden" class="poCode" value="@item.ItemArray[1]" />
+                    <input type="hidden" class="sizeCode" value="@item.ItemArray[2]" />
+                </td>
+                <td>@item.ItemArray[4]</td>
+                <td>@item.ItemArray[5]</td>
+
+                <td><input type="number" min="0"  class="form-control datepicker sizeQty"/></td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr style="background-color:blueviolet">
+            <th>Total</th>
+            <th>
+                @Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[4]))
+            </th>
+            <th>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[5]))</th>
+            <th>0</th>
+        </tr>
+    </tfoot>
+</table>

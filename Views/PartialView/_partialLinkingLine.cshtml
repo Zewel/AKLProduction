@@ -1,0 +1,49 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<style type="text/css">
+    .block {
+        display: block;
+    }
+</style>
+
+<div class="form-group">
+    <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+        <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Linking Production Line:<span style="color:red;font-weight:bold"> *</span></legend>
+
+        <div class="row" style="padding-left:10px">
+            @{ var i = 1;}
+
+            @foreach (DataRow item in Model.Rows)
+            {
+                var name = "customRadio" + i;
+
+                @*<div class="column" style="width:100px"><label class="form-group" style="color:orange"> <input type="checkbox" class="group1" name="sizecheck" value="@item.ItemArray[0]" /> @item.ItemArray[1] </label> </div>*@
+
+                <div class="form-group">
+                    <div class="block custom-control custom-radio">
+                        <input class="custom-control-input" type="radio" id="@name"  value="@item.ItemArray[0]" name="customRadio">
+                        <label for="@name" class="custom-control-label">&nbsp; @item.ItemArray[1]&nbsp; </label>
+                    </div>
+
+                </div>
+
+
+                i++;
+            }
+        </div>
+    </fieldset>
+</div>
+
+
+
+@section Scripts{
+    <script>
+        $(function () {
+            $('input[type="checkbox"]').on('change', function () {
+                $(this).siblings('input[type="checkbox"]').not(this).prop('checked', false);
+            });
+
+        });
+    </script>
+}

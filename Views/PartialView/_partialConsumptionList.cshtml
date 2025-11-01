@@ -1,0 +1,37 @@
+﻿@model System.Data.DataSet;
+@using System.Data;
+
+
+<div class="card-body table-responsive ">
+    <div class="col-md-12 table ">
+        <table class="table  table-bordered table-head-fixed text-nowrap table-hover" id="styleListForReq">
+            <thead class="fixedHeader-floating">
+                <tr>
+                    <th>Catagory</th>
+                    <th>Sub Catagory</th>
+                    <th>color</th>
+                    <th>Count</th>
+                    <th>Total Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow item in Model.Tables[2].Rows)
+                {
+                    <tr>
+                       
+                        <td>@item.ItemArray[0]</td>
+                        <td>@item.ItemArray[1]</td>
+                        <td>@item.ItemArray[2]</td>
+                        <td>@item.ItemArray[3]</td>
+                        <td>@item.ItemArray[4]</td>
+                       
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+    </div>
+</div>
+

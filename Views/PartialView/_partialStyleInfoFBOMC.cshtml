@@ -1,0 +1,64 @@
+﻿@model System.Data.DataSet
+@using System.Data
+
+<style>
+
+    #styleInfoList th,
+    #styleInfoList td {
+        font-size: 0.45rem;
+    }
+</style>
+<input type="hidden" id="stlCode" value="@Model.Tables[0].Rows[0]["StlCode"]" />
+<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse; width: 100%; font-family: Arial, sans-serif;" id="styleInfoList">
+    <tr>
+        <th>Buyer</th>
+        <td>@Model.Tables[0].Rows[0]["Bur_Name"]</td>
+        <th></th>
+        <th></th>
+        <th style="background-color:#FDE2D1; text-align:center;">PKD</th>
+        <td style="text-align:center;">@Convert.ToDateTime(Model.Tables[0].Rows[0]["PkD"]).ToString("dd MMM yyyy")</td>
+    </tr>
+    <tr>
+        <th>Style</th>
+        <td><b>@Model.Tables[0].Rows[0]["StlDesc"]</b></td>
+        <th style="background-color:#E6E0F8;">OC</th>
+        <td>@Convert.ToDateTime(Model.Tables[0].Rows[0]["ConfDt"]).ToString("dd MMM yyyy")</td>
+        <th style="text-align:center;">Prod. Lead</th>
+        <td style="text-align:center;">@Model.Tables[0].Rows[0]["ProdLead"]</td>
+    </tr>
+    <tr>
+        <th>Department</th>
+        <td>@Model.Tables[0].Rows[0]["GmtDept"]</td>
+        <th style="background-color:#E6E0F8;">Delivery</th>
+        <td>@Convert.ToDateTime(Model.Tables[0].Rows[0]["POfirstdeldt"]).ToString("dd MMM yyyy")</td>
+        <th style="text-align:center;">Delivery Lead</th>
+        <td style="text-align:center;">@Model.Tables[0].Rows[0]["Daystodel"]</td>
+    </tr>
+    <tr>
+        <th>GG</th>
+        <td><b>@Model.Tables[0].Rows[0]["GaugeDesc"]</b></td>
+        <th>Order Lead</th>
+        <td>@Model.Tables[0].Rows[0]["ordrlead"]</td>
+        <th style="text-align:center;">Ord Qty</th>
+        <td style="text-align:center; color:chocolate">@Model.Tables[0].Rows[0]["pottlqty"]</td>
+    </tr>
+    <tr>
+        <th>Description</th>
+        <td colspan="5"><b>@Model.Tables[0].Rows[0]["StlDescrptn"]</b></td>
+    </tr>
+    <tr>
+        <th>Merchandiser</th>
+        <td colspan="5"><b>@Model.Tables[0].Rows[0]["MERName"]</b></td>
+    </tr>
+    <tr>
+        <th>Physical Remarks</th>
+        <td colspan="5">
+            <textarea id="finalRemarks" class="physicalHistorycls"
+                      style="width:100%; box-sizing:border-box; min-height:50px; resize:vertical;">@Model.Tables[0].Rows[0]["PhysicalSample"].ToString().Trim()</textarea>
+        </td>
+    </tr>
+    @*<tr>
+            <th>All Category</th>
+            <td colspan="5"><b>@Model.Tables[0].Rows[0]["allCata"]</b></td>
+        </tr>*@
+</table>

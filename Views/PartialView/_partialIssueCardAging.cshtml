@@ -1,0 +1,44 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+@using System.Text.RegularExpressions;
+
+
+<div class="card-body table-responsive p-0" style="height:auto;">
+    <table class="table table-sm table-striped table-bordered table-head-fixed text-nowrap table-hover" id="SummationTbl">
+        <thead class="fixedHeader-floating">
+            <tr style="background-color:aqua">
+                               
+                <td style="font-size:10px;font-weight:bold;">Company</td>
+                <td style="font-size:10px;font-weight:bold;">2 To<br />3 Days</td>
+                <td style="font-size:10px;font-weight:bold;">4 To <br />6 Days</td>
+                <td style="font-size:10px;font-weight:bold; background-color: #ffe6e6">7 To <br />10 Days</td>
+                <td style="font-size:10px;font-weight:bold; background-color: #ff0000">10 Days<br /> Above</td>
+                <td style="font-size:10px;font-weight:bold; background-color: #ffff00">TotalPendingCards</td>
+            </tr>
+
+        </thead>
+        <tbody id="tbodyid">
+            
+            @foreach (DataRow item in Model.Rows)
+            {
+               
+                <tr>
+                    <td style="font-size:10px;font-weight: bold;">@item.ItemArray[0]</td>
+                    <td style="font-size:10px;font-weight: bold"><a onclick="SummDelayEvent(@item.ItemArray[1],0)" style="text-decoration:underline; color:blue; cursor:pointer">@item.ItemArray[1]</a></td>
+                    <td style="font-size:10px;font-weight: bold;"><a onclick="SummDelayEvent(@item.ItemArray[2],1)" style="text-decoration:underline; color:blue; cursor:pointer">@item.ItemArray[2]</a></td>
+                    <td style="font-size:10px;font-weight: bold;"><a onclick="SummDelayEvent(@item.ItemArray[3],2)" style="text-decoration:underline; color:blue; cursor:pointer">@item.ItemArray[3]</a></td>
+                    <td style="font-size:10px;font-weight: bold; background-color: #ffe6e6"><a onclick="SummDelayEvent(@item.ItemArray[4],3)" style="text-decoration:underline; color:blue; cursor:pointer">@item.ItemArray[4]</a></td>
+                    <td style="font-size:10px;font-weight: bold; background-color: #ffb3b3"><a onclick="SummDelayEvent(@item.ItemArray[5],4)" style="text-decoration:underline; color:blue; cursor:pointer">@item.ItemArray[5]</a></td>
+                   
+                </tr>
+
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+               
+            </tr>
+        </tfoot>
+    </table>
+</div>
+

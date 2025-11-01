@@ -1,0 +1,146 @@
+﻿<div class="container-fluid">
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="card-title"><span class="fa fa-info"></span> Send To Linking Order Sheet</h3>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label float-right">Linking Production Unit:</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control select2" style="width: 100%;" id="FactoryId">
+                        <option value="">--Select Unit--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+
+
+                    <div class="col-md-12">
+                        <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+                            <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Search Info:</legend>
+
+                            <div class="row">
+                                @*<div class="col-md-3">
+                                        <div class="form-group">
+
+                                        </div>
+
+                                    </div>*@
+                                <div class="col-md-3">
+                                    <div class="form-group" id="divexIssueDateDate">
+                                        <label for="IssueDate ">Send From Date<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="text" class="form-control" id="fromDate" />
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group" id="divexIssueDateDate">
+                                        <label for="IssueDate ">Send To Date<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="text" class="form-control" id="toDate" />
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                        </fieldset>
+
+
+                    </div>
+
+                </div>
+            </form>
+        </div>
+        <div class="card-footer">
+            <button type="button" onclick="GetAllProductionList()" id="processButton" class="float-right btn btn-primary">Submit</button>
+        </div>
+    </div>
+    <div class="" id="productionListDiv"></div>
+</div>
+@section Scripts{
+    <script>
+        $(function () {
+
+
+            $('#fromDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            $('#toDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            LoadFactory("FactoryId");
+
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+        });
+
+        function GetAllProductionList() {
+
+            var companyId = parseInt($('#FactoryId').val());
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+             var urlpath = '@Url.Action("DayToDaySendToLinking", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 data: { factoryId: companyId, productionFromDate: fromDate, productionEndDate: toDate},
+                 dataType: "html",
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#productionListDiv").empty();
+                 },
+                success: function (result) {
+
+                    $("#productionListDiv").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+        function PrintMonthProductionPDF() {
+            var factoryId = parseInt($('#FactoryId').val());
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+            if (fromDate == 0 || fromDate == "") {
+                toastr.warning('Please give the all input.');
+                return false;
+            } if (toDate == 0 || toDate == "") {
+                toastr.warning('Please give the all input.');
+                return false;
+            } else {
+
+                window.open(reprotAPIHeader +"Report/MonthWiseProductionSummaryReport?FactoryId=" + factoryId + "&" + "fromDate=" + fromDate + "&" + "toDate=" + toDate, '_blank');
+
+            }
+
+        }
+    </script>
+}

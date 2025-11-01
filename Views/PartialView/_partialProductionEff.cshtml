@@ -1,0 +1,91 @@
+﻿@model System.Data.DataTable;
+@using System.Data;
+<!--<div class="card card-primary">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-10">
+                <h3 class="card-title"><span class="fa fa-list"> Knitting's Production Efficiency</span></h3>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" onchange="GetAllProductionList()" id="IssueDateEff" />
+            </div>
+        </div>
+
+    </div>-->
+    <!-- /.card-header -->
+    <!-- form start -->
+    <!--<form>
+        <div class="card-body  table-responsive">-->
+            <table class="table table-bordered" id="exportStylelList">
+                <thead style="background-color:aliceblue">
+                    <tr>
+                        <th>Production Date</th>
+                        <th>Factory</th>
+                        <th>Daily Total Plan Qty</th>
+                        <th>Daily Total Issue To Production</th>
+                        <th>Issue Efficiency</th>
+                        <th>On Time Received</th>
+                        <th>On Time Received Efficiency</th>
+                        <th>Daily Total Production</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (DataRow item in Model.Rows)
+                    {
+
+                    <tr>
+
+                        <td>@item.ItemArray[0]</td>
+                        <td>@item.ItemArray[1]</td>
+                        <td>@item.ItemArray[2]</td>
+                        <td>@item.ItemArray[3]</td>
+                        @if (Convert.ToInt32(item.ItemArray[4]) < 70)
+                        {
+
+                            <td style="color:red; font-weight:bold">@item.ItemArray[4] %</td>
+                        }
+                        else
+                        {
+
+                            <td>@item.ItemArray[4] %</td>
+                        }
+                        <td>@item.ItemArray[5]</td>
+                        @if (Convert.ToInt32(item.ItemArray[6]) < 70)
+                        {
+
+                            <td style="color:red; font-weight:bold">@item.ItemArray[6] %</td>
+                        }
+                        else
+                        {
+
+                            <td>@item.ItemArray[6] %</td>
+                        }
+                    <td>@item.ItemArray[7]</td>
+                    </tr>
+
+                    }
+
+
+                </tbody>
+                <tfoot>
+                    <tr style="background-color:antiquewhite">
+                        <th colspan="2">Total:</th>
+                        <th>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[2])) Pcs</th>
+
+                        <th>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[3])) Pcs</th>
+                        <th></th>
+
+                        <th>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[5])) Pcs</th>
+                        <th></th>
+                        <th>@Model.AsEnumerable().Sum(e => Convert.ToInt32(e.ItemArray[7])) Pcs</th>
+                    </tr>
+
+                </tfoot>
+            </table>
+
+        @*</div>
+    </form>
+
+</div>*@
+

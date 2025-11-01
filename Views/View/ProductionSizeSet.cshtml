@@ -1,0 +1,517 @@
+﻿
+
+
+<style>
+    body {
+        padding: 2rem 0rem;
+    }
+
+    .table-row-selected {
+        background-color: yellowgreen !important;
+    }
+</style>
+<div class="container-fluid">
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="card-title"><span class="fa fa-info "></span> Production Size Set</h3>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label float-right">Production Unit:</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control select2" style="width: 100%;" id="FactoryId" onchange="" disabled>
+                        <option value="">--Select Store--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="row">
+
+
+                    <div class="col-md-12">
+                        <fieldset class="border p-2" style="background-color:lightcyan" id="orderDiv">
+                            <legend class="w-auto" style="font-size: 22px; padding: 5px 10px; color:white; background-color:mediumpurple">Knitt Production Info:</legend>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">StyleList:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <select class="form-control select2" style="width: 100%;" id="styleId" onchange="LoadPo('poId')">
+                                        </select>
+                                        <input type="hidden" id="createBy" value="0" />
+                                        <input type="hidden" id="createDate" value="@DateTime.Now" />
+                                        <input type="hidden" id="sizeSetId" value="0" />
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Po No:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <select class="form-control select2" style="width: 100%;" id="poId" onchange="LoadTotalPoQty()">
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Size:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <select class="form-control select2" style="width: 100%;" id="Size" onchange="">
+                                            <option value="">--Select Size--</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Size Wise Qty:<span style="color:red;font-weight:bold"> *</span></label>
+                                        <input type="number" class="form-control" id="knQty" />
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Lbs Per Dozon:</label>
+                                        <input type="number" class="form-control" id="RecLbs" value="0" />
+
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Remarks</label>
+                                        <textarea class="form-control" rows="1" id="remak"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox" style="padding-top:10px">
+                                            <input class="custom-control-input" type="checkbox" id="isActiveCk" value="option1">
+                                            <label for="isActiveCk" class="custom-control-label">Active Size</label>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                               
+
+                        </fieldset>
+
+
+                    </div>
+
+                </div>
+                <div id="demo"></div>
+
+            </form>
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-md-8">
+                    <label class="control-label" style="color:red" id="totalLabel"></label>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" onclick="Save()" id="processButton" class="float-right btn btn-primary">Submit</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="" id="productionListDiv"></div>
+</div>
+
+@section Scripts{
+    <script>
+        $(function () {
+
+
+            $('#IssueDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            $('#ReceiptDate').datepicker({
+                autoclose: true,
+                dateFormat: 'dd-M-yy'
+
+            }).datepicker("setDate", new Date());
+
+            LoadFactory("FactoryId");
+            LoadOparator("operatorDD");
+            LoadStyle("styleId");
+            var companyId = parseInt($('#SessionCompany').val());
+            $('#FactoryId').val(companyId).trigger('change');
+            GetAllProductionList();
+            LoadMachine("machineNo");
+            LoadSize("Size");
+        });
+
+        function LoadOparator(elementId) {
+            debugger;
+            $.ajax({
+                url: apiHeader + 'api/KnnitProduction/GetAllKnnitOperator',
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        $('#' + elementId + '').append("<option value=''>--Select Operator--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].KnittOperatiorId).html(result[i].OperatorName));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+        function LoadSize(elementId) {
+            debugger;
+            $.ajax({
+                url: apiHeader + 'api/KnnitProduction/GetSizeList',
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        $('#' + elementId + '').append("<option value=''>--Select Size--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].Siz_Code).html(result[i].Siz_Desc));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+        function LoadMachine(elementId) {
+            debugger;
+            $.ajax({
+                url: apiHeader + 'api/KnnitProduction/GetAllMachineList',
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        $('#' + elementId + '').append("<option value=''>--Select Machine--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].MachineId).html(result[i].MachineId));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+        function LoadStyle(elementId) {
+            debugger;
+            var knDate = $("#currentDate").val();
+            $.ajax({
+                url: apiHeader + 'api/KnnitProduction/GetAllKnnitStyle/' + knDate,
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (result) {
+                    debugger;
+                    if (result.length > 0) {
+                        $('#' + elementId + '').empty();
+                        $('#' + elementId + '').append("<option value=''>--Select Style--</option>");
+                        for (var i = 0; i < result.length; i++) {
+
+                            $('#' + elementId + '').append($("<option></option>").val(result[i].stylecode).html(result[i].StyleNumber));
+                        }
+                    }
+
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+        }
+        function LoadPo(elementId) {
+            debugger;
+            var styleId = $("#styleId").val();
+            var yearId = $("#dllCurrentYear").val();
+            if (styleId == "")
+            {
+
+                $('#poId').empty();
+            } else
+            {
+                $.ajax({
+                    url: apiHeader + 'api/KnnitProduction/GetAllKnnitPoFSizeSet/' + styleId + '/' + yearId,
+                    type: "GET",
+                    dataType: "json",
+                    async: false,
+                    success: function (result) {
+                        debugger;
+                        if (result.length > 0) {
+                            $('#' + elementId + '').empty();
+                            $('#' + elementId + '').append("<option value=''>--Select Style--</option>");
+                            for (var i = 0; i < result.length; i++) {
+
+                                $('#' + elementId + '').append($("<option></option>").val(result[i].PlanningSlotDetailsId).html(result[i].PONo));
+                            }
+                        }
+
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+            }
+        }
+        function LoadTotalPoQty() {
+            debugger;
+            var planningDetailsId = $("#poId").val();
+
+                $.ajax({
+                    url: apiHeader + 'api/KnnitProduction/GetPoWiseSizeSetQty/' + planningDetailsId,
+                    type: "GET",
+                    dataType: "json",
+                    async: false,
+                    success: function (result) {
+                        debugger;
+                        if (result.length>0) {
+                            $("#totalLabel").text("");
+                            $("#totalLabel").text("Total Knitt Qty is: " + result[0].PoQty + " Total Size Wise Qty is: " + result[0].TotalSizeQty);
+
+                            if (parseInt(result[0].TotalSizeQty) >= (parseInt(result[0].PoQty) + (parseInt(result[0].PoQty) / 100) * 5)) {
+                                toastr.warning("Aready Enter Size Qty With 5% Extra");
+
+                                $('#processButton').prop("disabled", true);
+                            } else {
+
+                                $('#processButton').prop("disabled", false);
+                            }
+                        }
+                       
+
+                        GetAllProductionList();
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+        }
+        function Validation() {
+            if ($('#Shift').val() == 0 || $('#Shift').val() == "") {
+                toastr.warning('Please give Operator shift.');
+                return false;
+            }
+            if ($('#styleId').val() == 0 || $('#styleId').val() == "") {
+                toastr.warning('Please give the style.');
+                return false;
+            }
+            if ($('#poId').val() == 0 || $('#poId').val() == "") {
+                toastr.warning('Please give the Po.');
+                return false;
+            }
+            if ($('#cardNo').val() == 0 || $('#cardNo').val() == "") {
+                toastr.warning('Please give card no.');
+                return false;
+            }
+            if ($('#machineNo').val() == 0 || $('#machineNo').val() == "") {
+                toastr.warning('Please give the machine No.');
+                return false;
+            }
+            if ($('#operatorDD').val() == 0 || $('#operatorDD').val() == "") {
+                toastr.warning('Please give the operator Name.');
+                return false;
+            }
+            if ($('#knQty').val() == 0 || $('#knQty').val() == "") {
+                toastr.warning('Please give the Kn. Qty.');
+                return false;
+            }
+            if ($('#Size').val() == 0 || $('#Size').val() == "") {
+                toastr.warning('Please give the Kn. Size');
+                return false;
+            }
+
+            return true;
+        }
+
+        function Save() {
+            if (Validation() == true) {
+
+                $('#processButton').prop("disabled", true);
+                debugger;
+               var obj = {
+                   SizeSetId: $('#sizeSetId').val(),
+                   StyleCode: $('#styleId').val(),
+                   PlanningSlotDetailsId: $('#poId').val(),
+                   SizeCode: $('#Size').val(),
+                   KnittQty: $('#knQty').val(),
+                   Remarks: $('#remak').val(),
+                   FactoryId: $('#FactoryId').val(),
+                   IsActive: $('#isActiveCk').is(":checked")?1:0,
+                   ProductionWeightL: $('#crDate').val(),
+                   CreateBy: $('#createBy').val(),
+                   CreateDate: $('#createDate').val()
+                };
+                debugger;
+
+                $.ajax({
+                    type: "POST",
+                    url: apiHeader + 'api/KnnitProduction/SaveProductionSizeSet',
+                    contentType: "application/json;charset=utf-8",
+                    data: JSON.stringify(obj),
+                    success: function (result) {
+
+                        if (result == 1) {
+                            toastr.success(
+                                'Save SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                       // window.location.reload();
+                                         //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+
+                            $('#processButton').prop("disabled", false);
+                            $("#totalLabel").text("");
+                            GetAllProductionList();
+
+                        } else if (result == 2) {
+                            toastr.success(
+                                'Update SuccessFull!',
+                                'Yes',
+                                {
+                                    timeOut: 3000,
+                                    fadeOut: 3000,
+                                    onHidden: function () {
+                                       // window.location.reload();
+                                         //window.location.href = '@Url.Action("StyleApproval", "View")';
+                                    }
+                                }
+                            );
+                            $('#processButton').prop("disabled", false);
+                            $("#totalLabel").text("");
+                            GetAllProductionList();
+                        }else{
+                            toastr.warning('problems finding.');
+                        }
+
+                    },
+
+                    complete: function () {
+                        debugger;
+                        $('#sizeSetId').val(0);
+                        $('#Size').val("").trigger('change');
+                        $('#knQty').val("");
+                        LoadTotalPoQty();
+                        $("#isActiveCk").prop('checked', false);
+
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+            }
+        }
+
+        function GetAllProductionList() {
+            debugger;
+            var companyId = parseInt($('#SessionCompany').val());
+            var planningDetailsId = parseInt($('#poId').val());
+             var urlpath = '@Url.Action("GetSizeSetList", "PartialView")';
+
+
+             $.ajax({
+                 type: "GET",
+                 url: urlpath,
+                 contentType: "application/json;charset=utf-8",
+                 data: { companyId: companyId, poDetailsId: planningDetailsId},
+                 dataType: "html",
+                 beforeSend: function () {
+                     //$('#testSpan').show();
+                     $("#StyleListView").empty();
+                 },
+                success: function (result) {
+
+                    $("#productionListDiv").html(result);
+                    //$('#testSpan').hide();
+
+                },
+
+                complete: function () {
+                   // window.location.href = '@Url.Action("CreateSlot", "View")';
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+
+
+
+        function EditRow(element) {
+            var sizeSetId = parseInt($(element).closest("tr").find('.sizsetId').text());
+            var stlId = parseInt($(element).closest("tr").find('.stId').text());
+            var poId = parseInt($(element).closest("tr").find('.poId').text());
+            var sizeId = parseInt($(element).closest("tr").find('.sizId').text());
+            var isActive = $(element).closest("tr").find('.isactive').text();
+            var knQty = parseInt($(element).closest("tr").find('.knqty').text());
+            var dznLbs = parseInt($(element).closest("tr").find('.dznLbs').text());
+            $('#styleId').val(stlId).trigger('change');
+            $('#poId').val(poId).trigger('change');
+            $('#Size').val(sizeId).trigger('change');
+            $('#knQty').val(knQty);
+            $('#RecLbs').val(dznLbs);
+            $('#sizeSetId').val(sizeSetId);
+            debugger;
+            if (isActive == "True") {
+                $("#isActiveCk").prop('checked', true);
+            }
+            if (sizeSetId!=0) {
+                $('#processButton').prop("disabled", false);
+            }
+        }
+
+    </script>
+}
